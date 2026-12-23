@@ -144,18 +144,73 @@ export default function ProfileEditPage({ user, onProfileUpdated, onOpenAI }) {
     }
   };
 
-  const handleApplyExtractedSkills = (extractedSkills, parsedResult) => {
-    if (Array.isArray(extractedSkills) && extractedSkills.length > 0) {
-      setSkills(prev => Array.from(new Set([...prev, ...extractedSkills])));
-    }
+  const handleApplyExtractedSkills = async (extractedSkills, parsedResult) => {
+    const newSkillsList = (Array.isArray(extractedSkills) && extractedSkills.length > 0)
+      ? Array.from(new Set([...skills, ...extractedSkills]))
+      : skills;
+
+    let updatedName = name;
+    let updatedBio = bio;
+    let updatedTargetRole = targetRole;
+    let updatedTargetCompany = targetCompany;
+    let updatedMajor = major;
+    let updatedGradYear = graduationYear;
+    let updatedHeadline = headline;
+    let updatedSpecialization = specialization;
+    let updatedGithub = githubUrl;
+    let updatedLinkedin = linkedinUrl;
+    let updatedPortfolio = portfolioUrl;
+    let updatedCerts = certifications;
+    let updatedProj = featuredProject;
+    let updatedExp = experienceHistory;
+
     if (parsedResult) {
-      if (parsedResult.summary && !bio) {
-        setBio(parsedResult.summary);
-      }
-      if (parsedResult.targetRole && !targetRole) {
-        setTargetRole(parsedResult.targetRole);
-      }
+      if (parsedResult.name) { setName(parsedResult.name); updatedName = parsedResult.name; }
+      if (parsedResult.bio || parsedResult.summary) { setBio(parsedResult.bio || parsedResult.summary); updatedBio = parsedResult.bio || parsedResult.summary; }
+      if (parsedResult.targetRole) { setTargetRole(parsedResult.targetRole); updatedTargetRole = parsedResult.targetRole; }
+      if (parsedResult.targetCompany) { setTargetCompany(parsedResult.targetCompany); updatedTargetCompany = parsedResult.targetCompany; }
+      if (parsedResult.major) { setMajor(parsedResult.major); updatedMajor = parsedResult.major; }
+      if (parsedResult.graduationYear) { setGraduationYear(parsedResult.graduationYear); updatedGradYear = parsedResult.graduationYear; }
+      if (parsedResult.headline) { setHeadline(parsedResult.headline); updatedHeadline = parsedResult.headline; }
+      if (parsedResult.specialization) { setSpecialization(parsedResult.specialization); updatedSpecialization = parsedResult.specialization; }
+      if (parsedResult.githubUrl) { setGithubUrl(parsedResult.githubUrl); updatedGithub = parsedResult.githubUrl; }
+      if (parsedResult.linkedinUrl) { setLinkedinUrl(parsedResult.linkedinUrl); updatedLinkedin = parsedResult.linkedinUrl; }
+      if (parsedResult.portfolioUrl) { setPortfolioUrl(parsedResult.portfolioUrl); updatedPortfolio = parsedResult.portfolioUrl; }
+      if (parsedResult.certifications) { setCertifications(parsedResult.certifications); updatedCerts = parsedResult.certifications; }
+      if (parsedResult.featuredProject) { setFeaturedProject(parsedResult.featuredProject); updatedProj = parsedResult.featuredProject; }
+      if (parsedResult.experienceHistory) { setExperienceHistory(parsedResult.experienceHistory); updatedExp = parsedResult.experienceHistory; }
     }
+
+    setSkills(newSkillsList);
+
+    // Automatically persist all autofilled data to database & localStorage
+    const autoPayload = {
+      name: updatedName,
+      headline: updatedHeadline,
+      specialization: updatedSpecialization,
+      avatarUrl: avatarUrl,
+      bio: updatedBio,
+      major: updatedMajor,
+      graduationYear: Number(updatedGradYear),
+      targetRole: updatedTargetRole,
+      targetCompany: updatedTargetCompany,
+      certifications: updatedCerts,
+      featuredProject: updatedProj,
+      experienceHistory: updatedExp,
+      skills: newSkillsList,
+      githubUrl: updatedGithub,
+      linkedinUrl: updatedLinkedin,
+      portfolioUrl: updatedPortfolio,
+    };
+
+    setSaving(true);
+    const res = await userApi.updateProfile(autoPayload);
+    setSaving(false);
+
+    if (res.success && onProfileUpdated) {
+      onProfileUpdated(res.user);
+    }
+
     setAutofillSuccess(true);
     setTimeout(() => setAutofillSuccess(false), 4000);
   };
