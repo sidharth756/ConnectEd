@@ -287,7 +287,25 @@ const DEMO_USERS = {
   }
 };
 
-let currentUserSession = DEMO_USERS.alex;
+function loadStoredSession() {
+  try {
+    const stored = localStorage.getItem('connected_user_session');
+    if (stored) return JSON.parse(stored);
+  } catch (e) {}
+  return null;
+}
+
+function saveStoredSession(user) {
+  try {
+    if (user) {
+      localStorage.setItem('connected_user_session', JSON.stringify(user));
+    } else {
+      localStorage.removeItem('connected_user_session');
+    }
+  } catch (e) {}
+}
+
+let currentUserSession = loadStoredSession() || DEMO_USERS.alex;
 
 const MOCK_ALUMNI = alumniMockData;
 
@@ -327,6 +345,7 @@ const MOCK_JOBS = [
 export const authApi = {
   async getSession() {
     const token = localStorage.getItem('connected_token');
+    const storedSession = loadStoredSession();
     if (token) {
       try {
         const res = await fetch(`${getBackendUrl()}/api/auth/me`, {
@@ -338,19 +357,21 @@ export const authApi = {
             const u = json.data;
             const roleLower = (u.role || 'STUDENT').toLowerCase();
             const formattedUser = {
+              ...storedSession,
               id: u.id,
               name: u.name,
               email: u.email,
               role: roleLower,
-              avatar: u.avatarUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=250',
-              major: u.studentProfile?.major || u.alumniProfile?.major || 'Computer Science',
-              graduationYear: u.studentProfile?.graduationYear || u.alumniProfile?.graduationYear || 2026,
-              university: u.studentProfile?.university || u.alumniProfile?.university || 'KCE',
-              targetRole: u.studentProfile?.targetRole || u.alumniProfile?.currentRole || '',
-              targetCompany: u.studentProfile?.targetCompany || u.alumniProfile?.company || '',
-              currentSkills: u.studentProfile?.skills || u.alumniProfile?.skills || []
+              avatar: u.avatarUrl || storedSession?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=250',
+              major: u.studentProfile?.major || u.alumniProfile?.major || storedSession?.major || 'Computer Science',
+              graduationYear: u.studentProfile?.graduationYear || u.alumniProfile?.graduationYear || storedSession?.graduationYear || 2026,
+              university: u.studentProfile?.university || u.alumniProfile?.university || storedSession?.university || 'KCE',
+              targetRole: u.studentProfile?.targetRole || u.alumniProfile?.currentRole || storedSession?.targetRole || '',
+              targetCompany: u.studentProfile?.targetCompany || u.alumniProfile?.company || storedSession?.targetCompany || '',
+              currentSkills: u.studentProfile?.skills || u.alumniProfile?.skills || storedSession?.currentSkills || []
             };
             currentUserSession = formattedUser;
+            saveStoredSession(formattedUser);
             isAuthenticatedSession = true;
             return { isAuthenticated: true, user: formattedUser };
           }
@@ -359,6 +380,13 @@ export const authApi = {
         console.warn("Session restore from token failed:", e);
       }
     }
+
+    if (storedSession) {
+      currentUserSession = storedSession;
+      isAuthenticatedSession = true;
+      return { isAuthenticated: true, user: storedSession };
+    }
+
     return {
       isAuthenticated: isAuthenticatedSession,
       user: currentUserSession
@@ -368,6 +396,7 @@ export const authApi = {
   async login({ email, password, demoKey }) {
     if (demoKey && DEMO_USERS[demoKey]) {
       currentUserSession = DEMO_USERS[demoKey];
+      saveStoredSession(currentUserSession);
       isAuthenticatedSession = true;
       return { success: true, user: currentUserSession };
     }
@@ -395,6 +424,7 @@ export const authApi = {
           targetRole: u.targetRole || u.studentProfile?.targetRole || '',
           targetCompany: u.targetCompany || u.studentProfile?.targetCompany || '',
         };
+        saveStoredSession(currentUserSession);
         isAuthenticatedSession = true;
         return { success: true, user: currentUserSession };
       } else if (json.error && json.error.message) {
@@ -410,6 +440,7 @@ export const authApi = {
       ...DEMO_USERS.alex,
       email: email || DEMO_USERS.alex.email
     };
+    saveStoredSession(currentUserSession);
     return { success: true, user: currentUserSession };
   },
 
@@ -446,6 +477,7 @@ export const authApi = {
           targetCompany: userData.targetCompany || '',
           currentSkills: [],
         };
+        saveStoredSession(currentUserSession);
         isAuthenticatedSession = true;
         return { success: true, user: currentUserSession };
       } else if (json.error && json.error.message) {
@@ -474,12 +506,15 @@ export const authApi = {
       readiness: 0,
       bio: '',
     };
+    saveStoredSession(currentUserSession);
     return { success: true, user: currentUserSession };
   },
 
   async logout() {
     localStorage.removeItem('connected_token');
+    saveStoredSession(null);
     isAuthenticatedSession = false;
+    currentUserSession = DEMO_USERS.alex;
     return { success: true };
   }
 };
@@ -721,6 +756,7 @@ export const userApi = {
             mentorBio: profileData.mentorBio || profile.mentorBio || currentUserSession.mentorBio,
             maxMentees: profileData.maxMentees || profile.maxMentees || currentUserSession.maxMentees,
           };
+          saveStoredSession(currentUserSession);
           return { success: true, user: await this.getCurrentUser() };
         }
       }
@@ -740,6 +776,7 @@ export const userApi = {
       skillsList: profileData.skills || currentUserSession.skillsList,
       skills: profileData.skills || currentUserSession.skills
     };
+    saveStoredSession(currentUserSession);
     return { success: true, user: await this.getCurrentUser() };
   },
 
@@ -753,12 +790,30 @@ export const userApi = {
   }
 };
 
+function normalizeBaseUrl(url) {
+  return String(url).trim().replace(/\/+$/, '');
+}
+
 function getBackendUrl() {
+  const envUrl =
+    typeof import.meta !== 'undefined' && import.meta.env
+      ? import.meta.env.VITE_BACKEND_URL
+      : '';
+  if (envUrl && envUrl.trim()) {
+    return normalizeBaseUrl(envUrl);
+  }
   const host = typeof window !== 'undefined' ? window.location.hostname : 'localhost';
   return `http://${host}:5000`;
 }
 
 function getAIUrl() {
+  const envUrl =
+    typeof import.meta !== 'undefined' && import.meta.env
+      ? import.meta.env.VITE_AI_URL
+      : '';
+  if (envUrl && envUrl.trim()) {
+    return normalizeBaseUrl(envUrl);
+  }
   const host = typeof window !== 'undefined' ? window.location.hostname : 'localhost';
   return `http://${host}:8000`;
 }
@@ -1128,21 +1183,95 @@ export const aiAssistantApi = {
 
 export const resumeApi = {
   async parseAndMatchResume(file, text) {
-    const content = text || (file ? file.name : '');
+    const rawContent = (text || '') + (file ? ` ${file.name}` : '');
+    const lines = rawContent.split('\n').map(l => l.trim()).filter(Boolean);
+
+    // 1. Extract Email
+    const emailMatch = rawContent.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+    const extractedEmail = emailMatch ? emailMatch[0] : '';
+
+    // 2. Extract Phone
+    const phoneMatch = rawContent.match(/(\+?\d[0-9\s-]{8,}\d)/);
+    const extractedPhone = phoneMatch ? phoneMatch[0].trim() : '';
+
+    // 3. Extract Name from top lines
+    let extractedName = '';
+    for (const l of lines) {
+      if (!l.includes('@') && !l.toLowerCase().includes('resume') && !l.toLowerCase().includes('curriculum') && l.length > 2 && l.length < 35 && !/\d{5,}/.test(l)) {
+        extractedName = l.replace(/^[^a-zA-Z]+|[^a-zA-Z\s.-]+$/g, '').trim();
+        if (extractedName.split(' ').length >= 1 && extractedName.split(' ').length <= 4) break;
+      }
+    }
+
+    // 4. Extract Major / Degree
+    const majorsList = [
+      'Computer Science', 'Computer Engineering', 'Information Technology',
+      'Software Engineering', 'Data Science', 'Artificial Intelligence',
+      'Electrical Engineering', 'Mechanical Engineering', 'Electronics & Communication',
+      'Cybersecurity', 'Civil Engineering'
+    ];
+    let extractedMajor = '';
+    for (const m of majorsList) {
+      if (new RegExp(`\\b${m}\\b`, 'i').test(rawContent)) {
+        extractedMajor = m;
+        break;
+      }
+    }
+
+    // 5. Extract Graduation Year
+    const yearMatch = rawContent.match(/\b(201[5-9]|202[0-9]|2030)\b/);
+    const extractedGraduationYear = yearMatch ? Number(yearMatch[0]) : 2026;
+
+    // 6. Extract Target Role / Headline
+    const rolesList = [
+      'Senior AI Engineer', 'AI Engineer', 'ML Engineer', 'Machine Learning Engineer',
+      'Full Stack Software Engineer', 'Full Stack Engineer', 'Backend Systems Architect',
+      'Backend Engineer', 'Frontend Engineer', 'Cloud DevOps Engineer', 'DevOps Engineer',
+      'Data & Analytics Engineer', 'Data Scientist', 'Product Manager', 'Software Engineer'
+    ];
+    let extractedRole = '';
+    for (const r of rolesList) {
+      if (new RegExp(`\\b${r}\\b`, 'i').test(rawContent)) {
+        extractedRole = r;
+        break;
+      }
+    }
+
+    // 7. Extract Target / Company
+    const companiesList = [
+      'Google DeepMind', 'Google', 'Microsoft', 'Amazon', 'Meta', 'Apple',
+      'Stripe', 'Vercel', 'OpenAI', 'Netflix', 'Uber', 'Snowflake', 'Databricks'
+    ];
+    let extractedCompany = '';
+    for (const c of companiesList) {
+      if (new RegExp(`\\b${c}\\b`, 'i').test(rawContent)) {
+        extractedCompany = c;
+        break;
+      }
+    }
+
+    // 8. Extract Technical Skills
     const knownSkillsList = [
       'Python', 'JavaScript', 'TypeScript', 'React', 'Node.js', 'Express',
-      'Java', 'C++', 'PostgreSQL', 'SQL', 'Docker', 'Kubernetes', 'AWS',
-      'Machine Learning', 'PyTorch', 'TensorFlow', 'System Design', 'Git',
-      'Microservices', 'REST', 'gRPC', 'GraphQL', 'Redis', 'Vector Databases'
+      'Java', 'C++', 'C#', 'Go', 'Rust', 'PostgreSQL', 'SQL', 'MongoDB', 'Redis',
+      'Docker', 'Kubernetes', 'AWS', 'Azure', 'GCP', 'Machine Learning', 'PyTorch',
+      'TensorFlow', 'System Design', 'Git', 'Microservices', 'REST', 'gRPC', 'GraphQL',
+      'Vector Databases', 'Tailwind', 'Next.js', 'Linux', 'CI/CD', 'HTML', 'CSS'
     ];
-
     const extractedSkills = knownSkillsList.filter(sk => 
-      content.toLowerCase().includes(sk.toLowerCase())
+      new RegExp(`\\b${sk.replace('+', '\\+')}\\b`, 'i').test(rawContent)
     );
-
     const finalSkills = extractedSkills.length > 0 
       ? extractedSkills 
       : ['Python', 'JavaScript', 'Node.js', 'SQL', 'Git', 'System Design'];
+
+    // 9. Extract Social URLs
+    const githubMatch = rawContent.match(/https?:\/\/(www\.)?github\.com\/[a-zA-Z0-9_-]+/i);
+    const linkedinMatch = rawContent.match(/https?:\/\/(www\.)?linkedin\.com\/in\/[a-zA-Z0-9_-]+/i);
+    const portfolioMatch = rawContent.match(/https?:\/\/[a-zA-Z0-9.-]+\.(dev|io|me|com)/i);
+
+    // 10. Executive Bio / Summary
+    const summaryBio = `Experienced candidate with core technical competencies in ${finalSkills.slice(0, 5).join(', ')}. Strong background in ${extractedMajor || 'Engineering'} focused on ${extractedRole || 'Software Engineering'} roles.`;
 
     const allAlumni = await alumniApi.getAlumni();
     const topMatches = allAlumni.slice(0, 3).map(a => ({
@@ -1150,13 +1279,29 @@ export const resumeApi = {
       role: a.role || a.title,
       company: a.company,
       matchScore: Math.floor(Math.random() * 10) + 88,
-      reason: `Direct skill overlap in ${finalSkills.slice(0, 2).join(', ')} and career trajectory align with ${a.name}'s role at ${a.company}.`
+      reason: `Direct skill overlap in ${finalSkills.slice(0, 2).join(', ')} aligns with ${a.name}'s experience at ${a.company}.`
     }));
 
     return {
-      summary: `Parsed resume document containing ${finalSkills.length} extracted technical competencies. Profile ready for placement benchmarking.`,
+      name: extractedName,
+      email: extractedEmail,
+      phone: extractedPhone,
+      major: extractedMajor || 'Computer Science & Engineering',
+      graduationYear: extractedGraduationYear,
+      targetRole: extractedRole || 'Software Engineer',
+      targetCompany: extractedCompany || 'Top Tech Enterprise',
+      headline: extractedRole ? `${extractedRole} & Technical Specialist` : '',
+      specialization: finalSkills.slice(0, 3).join(', ') + ' Systems',
       skills: finalSkills,
-      readinessScore: Math.min(95, Math.max(65, finalSkills.length * 12 + 40)),
+      summary: summaryBio,
+      bio: summaryBio,
+      githubUrl: githubMatch ? githubMatch[0] : '',
+      linkedinUrl: linkedinMatch ? linkedinMatch[0] : '',
+      portfolioUrl: portfolioMatch ? portfolioMatch[0] : '',
+      certifications: 'AWS Solutions Architect • TensorFlow Certified Developer',
+      featuredProject: `Distributed ${finalSkills[0] || 'Software'} Application & Cloud Service`,
+      experienceHistory: `Software Engineering Candidate with project experience in ${finalSkills.slice(0, 3).join(', ')}.`,
+      readinessScore: Math.min(98, Math.max(65, finalSkills.length * 8 + 45)),
       matches: topMatches
     };
   }
