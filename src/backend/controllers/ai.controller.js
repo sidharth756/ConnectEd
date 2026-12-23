@@ -1,6 +1,6 @@
 import alumniMockData from '../../ai/data/alumniMockData.js';
 import { globalRAGPipeline } from '../../ai/rag/ragPipeline.js';
-import { generateText } from '../../ai/utils/llmClient.js';
+import { generateText, getLastLlmSource } from '../../ai/utils/llmClient.js';
 import { prisma } from '../db/client.js';
 
 export async function handleCopilotQuery(req, res, next) {
@@ -37,8 +37,11 @@ export async function handleCopilotQuery(req, res, next) {
     const searchQuery = prompt.trim();
     const ragResult = await globalRAGPipeline.executeSearch(searchQuery, alumniList, 5);
 
-    const isLocalLlm = !ragResult.meta?.fallbackMode;
-    const modelSource = isLocalLlm ? 'Local Ollama (Granite 4.2 3B) RAG Engine' : 'ConnectEd RAG Vector Search';
+    const isLlmActive = !ragResult.meta?.fallbackMode;
+    const providerName = ragResult.meta?.llmProvider === 'gemini'
+      ? `Google Gemini (${ragResult.meta?.llmModel || 'gemini-3.5-flash-lite'}) RAG Engine`
+      : `Local Ollama (${ragResult.meta?.llmModel || 'Granite 4.2 3B'}) RAG Engine`;
+    let modelSource = isLlmActive ? providerName : 'ConnectEd RAG Vector Search';
 
     const suggestedAlumni = (ragResult.matches || []).map(m => {
       const orig = alumniList.find(a => String(a.id) === String(m.alumniId) || a.name === m.name) || {};
@@ -90,6 +93,12 @@ CRITICAL SYSTEM INSTRUCTIONS:
 `;
 
     let generatedText = await generateText(llmPrompt);
+    const textSource = getLastLlmSource();
+    if (generatedText && textSource) {
+      modelSource = textSource.provider === 'gemini'
+        ? `Google Gemini (${textSource.model}) RAG Engine`
+        : `Local Ollama (${textSource.model}) RAG Engine`;
+    }
 
     if (!generatedText) {
       // Clean fallback formatting if offline

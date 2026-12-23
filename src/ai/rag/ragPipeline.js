@@ -8,7 +8,7 @@
  */
 
 import { VectorStore } from './vectorStore.js';
-import { generateStructuredJson } from '../utils/llmClient.js';
+import { generateStructuredJson, getLastLlmSource } from '../utils/llmClient.js';
 import { AlumniSearchResultSchema } from '../schemas/alumniSearchSchema.js';
 
 export class RAGPipeline {
@@ -103,13 +103,16 @@ Return ONLY valid JSON matching this schema:
     try {
       const llmResult = await generateStructuredJson(ragPrompt, AlumniSearchResultSchema);
       if (llmResult && llmResult.matches && llmResult.matches.length > 0) {
+        const llmSource = getLastLlmSource();
         return {
           ...llmResult,
           meta: {
             retrievalTimeMs,
             totalCandidatesEvaluated: alumniDb.length,
             retrievedCandidateCount: topKCandidates.length,
-            ragEnabled: true
+            ragEnabled: true,
+            llmProvider: llmSource?.provider || 'llm',
+            llmModel: llmSource?.model || null
           }
         };
       }

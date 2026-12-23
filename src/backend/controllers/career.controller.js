@@ -151,8 +151,12 @@ async function generateAIRoadmap(req, res, next) {
     const ragResult = await globalRAGPipeline.executeSearch(`Career roadmap guidance for ${roleToBuild}`, alumniList, 4);
     const topMentors = (ragResult.matches || []).slice(0, 3).map(m => m.name);
 
-    const isQwen = !ragResult.meta?.fallbackMode;
-    const modelSource = isQwen ? 'Local Ollama (Qwen 2.5 3B) RAG Engine' : 'ConnectEd RAG Vector Engine';
+    const isLlmActive = !ragResult.meta?.fallbackMode;
+    const modelSource = isLlmActive
+      ? (ragResult.meta?.llmProvider === 'gemini'
+          ? `Google Gemini (${ragResult.meta?.llmModel || 'gemini-3.5-flash-lite'}) RAG Engine`
+          : `Local Ollama (${ragResult.meta?.llmModel || 'Qwen 2.5 3B'}) RAG Engine`)
+      : 'ConnectEd RAG Vector Engine';
 
     const generatedRoadmap = {
       targetRole: roleToBuild,

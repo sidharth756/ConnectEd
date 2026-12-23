@@ -10,8 +10,9 @@ class Config:
     TAVILY_MAX_TOPICS_PER_ROADMAP: int = int(os.getenv("TAVILY_MAX_TOPICS_PER_ROADMAP", 8))
     TAVILY_TIMEOUT_SECONDS: int = int(os.getenv("TAVILY_TIMEOUT_SECONDS", 5))
     GEMINI_MODELS: list = [
-        "gemini-3.1-flash-lite",
-        "gemini-3.6-flash",
+        os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash",
         "gemini-flash-latest"
     ]
     PORT: int = int(os.getenv("AI_PORT", 8000))
