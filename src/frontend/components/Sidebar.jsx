@@ -78,8 +78,8 @@ export default function Sidebar({ activeTab, setActiveTab, onOpenAI, isMobileOpe
   const sections = userRole === 'alumni' ? alumniSections : userRole === 'admin' ? adminSections : studentSections;
 
   const sidebarContent = (
-    <aside className="w-64 min-w-[16rem] h-full flex-none bg-white dark:bg-[#131c2e] border-r border-slate-200 dark:border-[#233147] flex flex-col justify-between p-3.5 select-none overflow-y-auto transition-colors duration-200">
-      <div className="space-y-5">
+    <aside className="w-[272px] min-w-[272px] h-full flex-none bg-white dark:bg-[#131c2e] border-r border-slate-200 dark:border-[#233147] flex flex-col justify-between p-4 select-none overflow-y-auto transition-colors duration-200">
+      <div className="space-y-6">
         {/* Mobile Header with Close button */}
         <div className="flex md:hidden items-center justify-between pb-2 border-b border-slate-200 dark:border-[#233147]">
           <span className="font-extrabold text-sm text-slate-900 dark:text-white">Navigation</span>
@@ -93,7 +93,7 @@ export default function Sidebar({ activeTab, setActiveTab, onOpenAI, isMobileOpe
 
         {sections.map((section, idx) => (
           <div key={idx} className="space-y-1.5">
-            <h2 className="px-2.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400">
+            <h2 className="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400">
               {section.title}
             </h2>
             <nav className="space-y-1">
@@ -107,18 +107,18 @@ export default function Sidebar({ activeTab, setActiveTab, onOpenAI, isMobileOpe
                       setActiveTab(item.id);
                       if (onCloseMobile) onCloseMobile();
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
                       isActive
-                        ? 'bg-indigo-50/80 dark:bg-indigo-600/20 text-indigo-700 dark:text-indigo-300 font-bold border border-indigo-200/80 dark:border-indigo-500/30 shadow-xs'
+                        ? 'bg-indigo-50/80 dark:bg-indigo-600/20 text-indigo-700 dark:text-indigo-200 font-semibold border border-indigo-200/80 dark:border-indigo-500/30 shadow-xs'
                         : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-[#192436]'
                     }`}
                   >
                     <div className="flex items-center space-x-2.5 min-w-0">
                       <Icon className={`w-4 h-4 flex-none ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400 dark:text-slate-400'}`} />
-                      <span className="whitespace-nowrap text-left text-xs font-semibold">{item.label}</span>
+                      <span className="truncate text-left">{item.label}</span>
                     </div>
                     {item.badge && (
-                      <span className={`text-[10px] px-2 py-0.5 rounded-md font-extrabold flex-none whitespace-nowrap ml-auto ${
+                      <span className={`text-[11px] px-2 py-0.5 rounded-md font-semibold flex-none whitespace-nowrap ml-2 ${
                         isActive 
                           ? 'bg-indigo-100 dark:bg-indigo-500/30 text-indigo-700 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-500/40'
                           : 'bg-slate-100 dark:bg-[#0d131f] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-[#253349]'
@@ -134,12 +134,12 @@ export default function Sidebar({ activeTab, setActiveTab, onOpenAI, isMobileOpe
         ))}
 
         {/* AI Copilot Card */}
-        <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#0d131f] border border-slate-200 dark:border-[#253349] text-left space-y-2 shadow-xs">
-          <div className="flex items-center space-x-2 text-indigo-600 dark:text-indigo-400 font-bold text-xs">
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0d131f] border border-slate-200 dark:border-[#253349] text-left space-y-2.5 shadow-xs">
+          <div className="flex items-center space-x-2 text-indigo-600 dark:text-indigo-400 font-bold text-sm">
             <Bot className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             <span>AI Career Copilot</span>
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug font-medium">
+          <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
             Generate outreach notes, skill gap strategies & interview prep.
           </p>
           <button 
@@ -147,21 +147,21 @@ export default function Sidebar({ activeTab, setActiveTab, onOpenAI, isMobileOpe
               onOpenAI();
               if (onCloseMobile) onCloseMobile();
             }}
-            className="w-full py-2 px-3 rounded-xl bg-white dark:bg-[#162030] hover:bg-slate-100 dark:hover:bg-[#1f2d45] text-slate-800 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-[#253349] flex items-center justify-center space-x-1.5 shadow-xs transition active:scale-95"
+            className="w-full py-2.5 px-3 rounded-xl bg-white dark:bg-[#162030] hover:bg-slate-100 dark:hover:bg-[#1f2d45] text-slate-800 dark:text-slate-200 text-xs font-semibold border border-slate-200 dark:border-[#253349] flex items-center justify-center space-x-1.5 shadow-xs transition active:scale-95"
           >
-            <Bot className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+            <Bot className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             <span>Open Assistant</span>
           </button>
         </div>
       </div>
 
       {/* Footer Status */}
-      <div className="pt-3 border-t border-slate-200 dark:border-[#253349] flex items-center justify-between text-[10px] text-slate-400">
+      <div className="pt-3 border-t border-slate-200 dark:border-[#253349] flex items-center justify-between text-xs text-slate-400">
         <div className="flex items-center space-x-1.5">
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           <span className="font-semibold">ConnectEd v1.0</span>
         </div>
-        <span className="text-[10px] px-1.5 py-0.5 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded font-bold">Verified</span>
+        <span className="text-xs px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded font-semibold">Verified</span>
       </div>
     </aside>
   );

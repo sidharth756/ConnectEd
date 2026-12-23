@@ -36,7 +36,7 @@ export default class ErrorBoundary extends React.Component {
             </div>
 
             {this.state.error?.message && (
-              <div className="p-3 bg-slate-100 border border-slate-200 rounded-xl text-left text-[11px] font-mono text-slate-700 overflow-x-auto max-h-32">
+              <div className="p-3 bg-slate-100 border border-slate-200 rounded-xl text-left text-xs font-mono text-slate-700 overflow-x-auto max-h-32">
                 {this.state.error.message}
               </div>
             )}

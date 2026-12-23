@@ -113,7 +113,7 @@ export default function StudyResourcesList({ resources = [], topics = [], loadin
           <Sparkles className="w-4 h-4 text-brand-500" />
           <span>AI Study Hub — Topic-Wise Learning Resources ({resources.length})</span>
         </h4>
-        <span className="text-[10px] text-slate-400 font-medium hidden sm:inline">Tavily Verified Sources</span>
+        <span className="text-xs text-slate-400 font-medium hidden sm:inline">Tavily Verified Sources</span>
       </div>
 
       <div className="space-y-4">
@@ -142,7 +142,7 @@ export default function StudyResourcesList({ resources = [], topics = [], loadin
                   <h5 className="font-bold text-xs text-slate-900 dark:text-white">
                     Topic: <span className="text-brand-600 dark:text-brand-400">{topicName}</span>
                   </h5>
-                  <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-200 dark:bg-[#0d131f] px-2 py-0.5 rounded-full">
+                  <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-200 dark:bg-[#0d131f] px-2 py-0.5 rounded-full">
                     {topicResources.length} Resources
                   </span>
                 </div>
@@ -162,7 +162,7 @@ export default function StudyResourcesList({ resources = [], topics = [], loadin
 
                     return (
                       <div key={catKey} className="space-y-2">
-                        <div className="flex items-center space-x-2 text-[11px] font-bold text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-[#1d2b3f] pb-1">
+                        <div className="flex items-center space-x-2 text-xs font-bold text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-[#1d2b3f] pb-1">
                           <CatIcon className="w-3.5 h-3.5 text-slate-500 flex-none" />
                           <span>{catConfig.label} ({catItems.length})</span>
                         </div>
@@ -181,13 +181,13 @@ export default function StudyResourcesList({ resources = [], topics = [], loadin
                               >
                                 <div className="space-y-1.5">
                                   <div className="flex items-center justify-between gap-2">
-                                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border flex items-center space-x-1 ${catConfig.badgeBg}`}>
+                                    <span className={`px-2 py-0.5 rounded-md text-xs font-bold border flex items-center space-x-1 ${catConfig.badgeBg}`}>
                                       <CatIcon className="w-3 h-3 flex-none" />
                                       <span>{res.category || catKey}</span>
                                     </span>
 
                                     {res.source && (
-                                      <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate max-w-[130px]" title={res.source}>
+                                      <span className="text-xs text-slate-500 dark:text-slate-400 font-medium truncate max-w-[130px]" title={res.source}>
                                         {res.source}
                                       </span>
                                     )}
@@ -198,14 +198,14 @@ export default function StudyResourcesList({ resources = [], topics = [], loadin
                                   </h6>
 
                                   {res.snippet && (
-                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
                                       {res.snippet}
                                     </p>
                                   )}
                                 </div>
 
                                 <div className="pt-2 border-t border-slate-200/60 dark:border-[#1d2b3f] flex items-center justify-between text-xs">
-                                  <span className="text-[10px] font-semibold text-slate-400">
+                                  <span className="text-xs font-semibold text-slate-400">
                                     {res.score ? `Match: ${Math.round(res.score * 100)}%` : 'Verified Link'}
                                   </span>
 
@@ -214,7 +214,7 @@ export default function StudyResourcesList({ resources = [], topics = [], loadin
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={(e) => e.stopPropagation()}
-                                    className={`px-2.5 py-1 rounded-lg text-[10px] font-bold inline-flex items-center space-x-1.5 transition shadow-xs ${catConfig.btnBg}`}
+                                    className={`px-2.5 py-1 rounded-lg text-xs font-bold inline-flex items-center space-x-1.5 transition shadow-xs ${catConfig.btnBg}`}
                                   >
                                     <span>{ctaLabel}</span>
                                     <ExternalLink className="w-3 h-3" />

@@ -149,7 +149,7 @@ export default function CareerGoalPage({ user: propUser, setActiveTab, onOpenAI 
       <div className="pro-card p-6 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
           <div className="flex items-center space-x-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 uppercase tracking-wider">
               Career Goal Benchmark
             </span>
             <span className="text-xs text-slate-400 font-bold">• Placement Hiring Standard</span>
@@ -190,49 +190,49 @@ export default function CareerGoalPage({ user: propUser, setActiveTab, onOpenAI 
         {/* Readiness Score */}
         <div className="pro-card p-4 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Target Readiness</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Target Readiness</span>
             <div className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400">
               <Award className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">{readinessValue}%</div>
-          <p className="text-[11px] text-slate-500 font-medium">Overall hiring qualification</p>
+          <p className="text-xs text-slate-500 font-medium">Overall hiring qualification</p>
         </div>
 
         {/* Critical Gaps Count */}
         <div className="pro-card p-4 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Critical Gaps</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Critical Gaps</span>
             <div className="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400">
               <AlertTriangle className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl font-extrabold text-amber-600 dark:text-amber-400">{criticalCount} Priority Skills</div>
-          <p className="text-[11px] text-slate-500 font-medium">{criticalCount > 0 ? 'Requires roadmap focus' : 'No critical skill gaps'}</p>
+          <p className="text-xs text-slate-500 font-medium">{criticalCount > 0 ? 'Requires roadmap focus' : 'No critical skill gaps'}</p>
         </div>
 
         {/* Benchmark Standard */}
         <div className="pro-card p-4 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Hiring Standard</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Hiring Standard</span>
             <div className="p-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">
               <BarChart2 className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl font-extrabold text-slate-900 dark:text-white">85% Avg</div>
-          <p className="text-[11px] text-slate-500 font-medium">{user?.targetCompany || 'Target'} threshold</p>
+          <p className="text-xs text-slate-500 font-medium">{user?.targetCompany || 'Target'} threshold</p>
         </div>
 
         {/* Estimated Learning Time */}
         <div className="pro-card p-4 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Est. Time to Ready</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Est. Time to Ready</span>
             <div className="p-1.5 rounded-lg bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400">
               <Layers className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl font-extrabold text-slate-900 dark:text-white">{hasTargetGoal ? '4 Weeks' : 'Not Set'}</div>
-          <p className="text-[11px] text-slate-500 font-medium">Roadmap execution horizon</p>
+          <p className="text-xs text-slate-500 font-medium">Roadmap execution horizon</p>
         </div>
       </div>
 
@@ -282,7 +282,7 @@ export default function CareerGoalPage({ user: propUser, setActiveTab, onOpenAI 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center space-x-2.5">
                   <span className="font-extrabold text-sm text-slate-900 dark:text-white">{sk.name}</span>
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-extrabold border ${
+                  <span className={`px-2 py-0.5 rounded text-xs font-extrabold border ${
                     sk.status === 'CRITICAL GAP'
                       ? 'bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800'
                       : sk.status === 'ON TRACK'
@@ -303,7 +303,7 @@ export default function CareerGoalPage({ user: propUser, setActiveTab, onOpenAI 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {/* Student level */}
                 <div className="space-y-1">
-                  <div className="flex justify-between text-[11px] font-bold text-slate-600 dark:text-slate-400">
+                  <div className="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-400">
                     <span>Student Level</span>
                     <span>{sk.current}%</span>
                   </div>
@@ -317,7 +317,7 @@ export default function CareerGoalPage({ user: propUser, setActiveTab, onOpenAI 
 
                 {/* Target Requirement */}
                 <div className="space-y-1">
-                  <div className="flex justify-between text-[11px] font-bold text-slate-600 dark:text-slate-400">
+                  <div className="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-400">
                     <span>Hiring Requirement</span>
                     <span>{sk.target}%</span>
                   </div>
@@ -333,10 +333,10 @@ export default function CareerGoalPage({ user: propUser, setActiveTab, onOpenAI 
               {/* Missing Concepts & Mentors */}
               <div className="pt-2 border-t border-slate-200/80 dark:border-[#233147] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">Missing Domain Concepts:</span>
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400 block">Missing Domain Concepts:</span>
                   <div className="flex flex-wrap gap-1.5">
                     {sk.missingConcepts.map((concept, cIdx) => (
-                      <span key={cIdx} className="px-2 py-0.5 rounded bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#253349] text-[11px] font-medium text-slate-700 dark:text-slate-300">
+                      <span key={cIdx} className="px-2 py-0.5 rounded bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#253349] text-xs font-medium text-slate-700 dark:text-slate-300">
                         • {concept}
                       </span>
                     ))}
@@ -344,7 +344,7 @@ export default function CareerGoalPage({ user: propUser, setActiveTab, onOpenAI 
                 </div>
 
                 <div className="flex items-center space-x-2 flex-none pt-2 sm:pt-0">
-                  <span className="text-[11px] text-slate-500 font-bold">Mentor Expert:</span>
+                  <span className="text-xs text-slate-500 font-bold">Mentor Expert:</span>
                   <button 
                     onClick={() => setActiveTab('alumni')}
                     className="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 font-bold border border-indigo-200 dark:border-indigo-800 transition text-xs flex items-center space-x-1"

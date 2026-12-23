@@ -56,8 +56,8 @@
 
 /* Minimal Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -65,9 +65,9 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 dark:bg-[#253349] rounded-full;
+  @apply bg-slate-300 dark:bg-[#2d3e59] rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-slate-400 dark:bg-[#3b4d6b];
+  @apply bg-slate-400 dark:bg-[#3f5475];
 }

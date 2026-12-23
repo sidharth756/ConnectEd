@@ -363,10 +363,10 @@ export const authApi = {
               email: u.email,
               role: roleLower,
               avatar: u.avatarUrl || storedSession?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=250',
-              major: u.studentProfile?.major || u.alumniProfile?.major || storedSession?.major || 'Computer Science',
+              major: u.studentProfile?.major || u.alumniProfile?.major || storedSession?.major || '',
               graduationYear: u.studentProfile?.graduationYear || u.alumniProfile?.graduationYear || storedSession?.graduationYear || 2026,
-              university: u.studentProfile?.university || u.alumniProfile?.university || storedSession?.university || 'KCE',
-              targetRole: u.studentProfile?.targetRole || u.alumniProfile?.currentRole || storedSession?.targetRole || '',
+              university: u.studentProfile?.university || u.alumniProfile?.university || storedSession?.university || 'Karpagam College of Engineering (KCE)',
+              targetRole: u.studentProfile?.targetRole || u.alumniProfile?.role || storedSession?.targetRole || '',
               targetCompany: u.studentProfile?.targetCompany || u.alumniProfile?.company || storedSession?.targetCompany || '',
               currentSkills: u.studentProfile?.skills || u.alumniProfile?.skills || storedSession?.currentSkills || []
             };
@@ -401,113 +401,98 @@ export const authApi = {
       return { success: true, user: currentUserSession };
     }
 
+    let res;
+    let json = {};
     try {
-      const res = await fetch(`${getBackendUrl()}/api/auth/login`, {
+      res = await fetch(`${getBackendUrl()}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
       });
-
-      const json = await res.json();
-      if (res.ok && json.success) {
-        if (json.token) {
-          localStorage.setItem('connected_token', json.token);
-        }
-        const u = json.user;
-        const roleLower = (u.role || 'STUDENT').toLowerCase();
-        currentUserSession = {
-          id: u.id,
-          name: u.name,
-          email: u.email,
-          role: roleLower,
-          avatar: u.avatarUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=250',
-          targetRole: u.targetRole || u.studentProfile?.targetRole || '',
-          targetCompany: u.targetCompany || u.studentProfile?.targetCompany || '',
-        };
-        saveStoredSession(currentUserSession);
-        isAuthenticatedSession = true;
-        return { success: true, user: currentUserSession };
-      } else if (json.error && json.error.message) {
-        throw new Error(json.error.message);
-      }
+      json = await res.json().catch(() => ({}));
     } catch (e) {
-      console.warn("Backend login failed, using fallback session:", e.message);
+      console.warn("Backend login unreachable, using fallback demo session:", e.message);
+      isAuthenticatedSession = true;
+      currentUserSession = {
+        ...DEMO_USERS.alex,
+        email: email || DEMO_USERS.alex.email
+      };
+      saveStoredSession(currentUserSession);
+      return { success: true, user: currentUserSession };
     }
 
-    // Default fallback authentication if backend offline or demo user
-    isAuthenticatedSession = true;
-    currentUserSession = {
-      ...DEMO_USERS.alex,
-      email: email || DEMO_USERS.alex.email
-    };
-    saveStoredSession(currentUserSession);
-    return { success: true, user: currentUserSession };
+    if (res.ok && json.success) {
+      if (json.token) {
+        localStorage.setItem('connected_token', json.token);
+      }
+      const u = json.user;
+      const roleLower = (u.role || 'STUDENT').toLowerCase();
+      const prof = u.studentProfile || u.alumniProfile || {};
+      const profileSkills = Array.isArray(prof.skills) ? prof.skills : [];
+      const profileTargetRole = u.targetRole || prof.targetRole || prof.role || '';
+      currentUserSession = {
+        id: u.id,
+        name: u.name,
+        email: u.email,
+        role: roleLower,
+        avatar: u.avatarUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=250',
+        university: prof.university || '',
+        major: prof.major || '',
+        graduationYear: prof.graduationYear || 2026,
+        bio: prof.bio || '',
+        targetRole: profileTargetRole,
+        targetCompany: u.targetCompany || prof.targetCompany || prof.company || '',
+        company: prof.company || '',
+        title: prof.role || '',
+        gpa: prof.gpa || '',
+        githubUrl: prof.githubUrl || '',
+        linkedinUrl: prof.linkedinUrl || '',
+        skillsList: profileSkills,
+        skills: profileSkills,
+        currentSkills: profileSkills,
+      };
+      saveStoredSession(currentUserSession);
+      isAuthenticatedSession = true;
+      const needsProfileSetup = roleLower !== 'admin' && (!profileTargetRole || profileSkills.length === 0);
+      return { success: true, user: currentUserSession, needsProfileSetup };
+    }
+
+    throw new Error(json?.error?.message || 'Invalid email or password');
   },
 
   async register(userData) {
+    let res;
+    let json = {};
     try {
-      const res = await fetch(`${getBackendUrl()}/api/auth/register`, {
+      res = await fetch(`${getBackendUrl()}/api/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: userData.name,
           email: userData.email,
           password: userData.password,
-          role: (userData.role || 'STUDENT').toUpperCase()
+          university: userData.university,
+          graduationYear: Number(userData.graduationYear) || 2026,
+          role: (userData.role || 'STUDENT').toUpperCase(),
         })
       });
-
-      const json = await res.json();
-      if (res.ok && json.success) {
-        if (json.token) {
-          localStorage.setItem('connected_token', json.token);
-        }
-        const u = json.user;
-        const roleLower = (u.role || 'STUDENT').toLowerCase();
-        currentUserSession = {
-          id: u.id,
-          name: u.name,
-          email: u.email,
-          role: roleLower,
-          avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=250',
-          major: userData.major || '',
-          graduationYear: Number(userData.graduationYear) || 2026,
-          university: userData.university || 'KCE',
-          targetRole: userData.targetRole || '',
-          targetCompany: userData.targetCompany || '',
-          currentSkills: [],
-        };
-        saveStoredSession(currentUserSession);
-        isAuthenticatedSession = true;
-        return { success: true, user: currentUserSession };
-      } else if (json.error && json.error.message) {
-        throw new Error(json.error.message);
-      }
+      json = await res.json().catch(() => ({}));
     } catch (e) {
-      console.warn("Backend registration failed:", e.message);
+      console.warn("Backend registration unreachable:", e.message);
+      throw new Error('Unable to reach registration server. Please check your connection and try again.');
     }
 
-    isAuthenticatedSession = true;
-    currentUserSession = {
-      id: 'user_' + Date.now(),
-      name: userData.name || 'New User',
-      email: userData.email,
-      role: userData.role || 'student',
-      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=250',
-      major: userData.major || '',
-      graduationYear: Number(userData.graduationYear) || 2026,
-      university: userData.university || 'KCE',
-      targetRole: userData.targetRole || '',
-      targetCompany: '',
-      currentSkills: [],
-      skillsList: [],
-      skills: [],
-      daysCompleted: 0,
-      readiness: 0,
-      bio: '',
-    };
-    saveStoredSession(currentUserSession);
-    return { success: true, user: currentUserSession };
+    if (res.ok && json.success) {
+      return {
+        success: true,
+        requiresLogin: true,
+        email: json.user?.email || userData.email,
+        message: 'Registration successful! Please sign in to complete your career profile.'
+      };
+    }
+
+    const detailMsg = json?.error?.details?.[0]?.message;
+    throw new Error(detailMsg || json?.error?.message || 'Registration failed. Please check your details.');
   },
 
   async logout() {
@@ -628,6 +613,7 @@ export const userApi = {
               avatar: dbUser.avatarUrl || currentUserSession.avatar,
               avatarUrl: dbUser.avatarUrl || currentUserSession.avatarUrl || currentUserSession.avatar,
               bio: prof.bio !== undefined && prof.bio !== '' ? prof.bio : currentUserSession.bio,
+              university: prof.university || currentUserSession.university,
               major: prof.major || currentUserSession.major,
               graduationYear: prof.graduationYear || currentUserSession.graduationYear,
               company: prof.company || currentUserSession.company,
@@ -739,6 +725,7 @@ export const userApi = {
             bio: profileData.bio !== undefined ? profileData.bio : (profile.bio || currentUserSession.bio),
             headline: profileData.headline || currentUserSession.headline,
             specialization: profileData.specialization || currentUserSession.specialization,
+            university: profileData.university !== undefined ? profileData.university : (profile.university || currentUserSession.university),
             major: profileData.major || profile.major || currentUserSession.major,
             company: profileData.company || profile.company || currentUserSession.company,
             title: profileData.role || profile.role || currentUserSession.title,
@@ -858,8 +845,14 @@ export const roadmapApi = {
   },
 
   async searchTopicResources(topic, targetRole = '') {
+    const hasCustomAiUrl =
+      typeof import.meta !== 'undefined' &&
+      import.meta.env &&
+      import.meta.env.VITE_AI_URL &&
+      import.meta.env.VITE_AI_URL.trim();
+    const baseUrl = hasCustomAiUrl ? getAIUrl() : getBackendUrl();
     try {
-      const res = await fetch(`${getAIUrl()}/api/ai/search-resources`, {
+      const res = await fetch(`${baseUrl}/api/ai/search-resources`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ topic, targetRole, maxResults: 3 })
@@ -889,7 +882,7 @@ export const roadmapApi = {
         const json = await res.json();
         if (json.success && json.data) {
           await this.saveRoadmap({
-            studentId: 'student1',
+            studentId: currentUserSession?.id || 'student1',
             targetRole,
             roadmapData: json.data,
             skillsToAcquire: json.data.skillGapAnalysis?.missingSkills || []
@@ -1060,7 +1053,53 @@ export const roadmapApi = {
 
 export const jobApi = {
   async getJobs() {
+    try {
+      const res = await fetch(`${getBackendUrl()}/api/jobs`);
+      if (res.ok) {
+        const json = await res.json();
+        if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+          return json.data.map(j => ({
+            id: j.id,
+            title: j.title,
+            company: j.company,
+            companyLogo: 'https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?auto=format&fit=crop&q=80&w=120',
+            location: j.location || 'Remote / India',
+            type: j.type === 'FULL_TIME' ? 'Full-time' : j.type,
+            postedDate: j.createdAt ? new Date(j.createdAt).toLocaleDateString() : 'Recently',
+            alumniCount: 1,
+            alumniContacts: j.postedBy ? [{
+              id: j.postedBy.id,
+              name: j.postedBy.name,
+              avatar: j.postedBy.avatarUrl || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=250',
+              title: 'Alumni Poster'
+            }] : [],
+            matchPercentage: 90,
+            description: j.description,
+            applyUrl: j.applyUrl || '',
+            referralAvailable: j.referralAvailable !== false,
+          }));
+        }
+      }
+    } catch (e) {
+      console.warn('DB Jobs fetch failed, using fallback:', e);
+    }
     return MOCK_JOBS;
+  },
+
+  async createJob(jobData) {
+    try {
+      const res = await fetch(`${getBackendUrl()}/api/jobs`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(jobData)
+      });
+      if (res.ok) {
+        return await res.json();
+      }
+    } catch (e) {
+      console.warn('Create job failed:', e);
+    }
+    return { success: false };
   }
 };
 
@@ -1137,6 +1176,7 @@ export const aiAssistantApi = {
     const currentUser = await userApi.getCurrentUser();
     const userGoal = {
       studentName: currentUser.name || 'Student',
+      university: currentUser.university || 'Karpagam College of Engineering (KCE)',
       targetRole: currentUser.targetRole || 'Software Engineer',
       targetCompany: currentUser.targetCompany || 'Tech Enterprise',
       readiness: currentUser.readiness || 75,
@@ -1160,6 +1200,7 @@ export const aiAssistantApi = {
           return {
             id: 'msg_' + Date.now(),
             sender: 'assistant',
+            source: json.source || 'ConnectEd AI RAG Engine',
             text: json.text,
             suggestedAlumni: json.suggestedAlumni || MOCK_ALUMNI.slice(0, 8),
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -1181,8 +1222,52 @@ export const aiAssistantApi = {
   }
 };
 
+function readFileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = typeof reader.result === 'string' ? reader.result : '';
+      const base64 = result.includes(',') ? result.split(',')[1] : result;
+      resolve(base64);
+    };
+    reader.onerror = () => reject(new Error('Failed to read selected file.'));
+    reader.readAsDataURL(file);
+  });
+}
+
 export const resumeApi = {
   async parseAndMatchResume(file, text) {
+    let fileBase64 = '';
+    if (file) {
+      fileBase64 = await readFileAsBase64(file);
+    }
+
+    let res;
+    let json = {};
+    try {
+      res = await fetch(`${getBackendUrl()}/api/ai/parse-resume`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fileName: file?.name || '',
+          mimeType: file?.type || '',
+          fileBase64,
+          text: typeof text === 'string' ? text : '',
+        }),
+      });
+      json = await res.json().catch(() => ({}));
+    } catch (e) {
+      console.warn('Backend resume parser unreachable, using offline fallback:', e.message);
+      res = null;
+    }
+
+    if (res) {
+      if (res.ok && json.success && json.data) {
+        return { ...json.data, aiSource: json.source };
+      }
+      throw new Error(json?.error?.message || 'Failed to parse resume with AI.');
+    }
+
     const rawContent = (text || '') + (file ? ` ${file.name}` : '');
     const lines = rawContent.split('\n').map(l => l.trim()).filter(Boolean);
 

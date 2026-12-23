@@ -13,6 +13,22 @@ if (process.env.NODE_ENV !== 'production') {
   globalForPrisma.prisma = prisma;
 }
 
+export const safeUserSelect = {
+  id: true,
+  email: true,
+  name: true,
+  role: true,
+  avatarUrl: true,
+  createdAt: true,
+  updatedAt: true,
+};
+
+export function sanitizeUser(user) {
+  if (!user || typeof user !== 'object') return user;
+  const { password, ...safeUser } = user;
+  return safeUser;
+}
+
 /**
  * Checks database connectivity status safely without crashing server
  * @returns {Promise<boolean>}

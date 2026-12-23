@@ -25,7 +25,7 @@ export default function AdminControlCenter({ user, onOpenAI }) {
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-8 max-w-6xl mx-auto">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-8 max-w-7xl w-full mx-auto">
       {/* 1. Header Banner */}
       <div className="pro-card p-6 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-start space-x-4">
@@ -43,7 +43,7 @@ export default function AdminControlCenter({ user, onOpenAI }) {
           <div className="space-y-1">
             <div className="flex items-center space-x-2.5">
               <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">{user?.name || 'Dr. Sarah Chen'}</h1>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+              <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
                 ADMINISTRATOR
               </span>
             </div>
@@ -72,38 +72,38 @@ export default function AdminControlCenter({ user, onOpenAI }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
         <div className="pro-card p-4 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Total Users</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Total Users</span>
             <Users className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
           </div>
           <div className="text-2xl font-extrabold text-slate-900 dark:text-white">1,240 Users</div>
-          <p className="text-[11px] text-slate-500 font-medium">1,080 Students • 160 Alumni</p>
+          <p className="text-xs text-slate-500 font-medium">1,080 Students • 160 Alumni</p>
         </div>
 
         <div className="pro-card p-4 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Verified Alumni</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Verified Alumni</span>
             <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           </div>
           <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">158 Verified</div>
-          <p className="text-[11px] text-slate-500 font-medium">98.7% Verification Rate</p>
+          <p className="text-xs text-slate-500 font-medium">98.7% Verification Rate</p>
         </div>
 
         <div className="pro-card p-4 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Mentorships Active</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Mentorships Active</span>
             <UserCheck className="w-4 h-4 text-amber-500" />
           </div>
           <div className="text-2xl font-extrabold text-amber-600 dark:text-amber-400">342 Sessions</div>
-          <p className="text-[11px] text-slate-500 font-medium">System Design & AI Prep</p>
+          <p className="text-xs text-slate-500 font-medium">System Design & AI Prep</p>
         </div>
 
         <div className="pro-card p-4 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">System Health</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">System Health</span>
             <Activity className="w-4 h-4 text-purple-600 dark:text-purple-400" />
           </div>
           <div className="text-2xl font-extrabold text-purple-600 dark:text-purple-400">99.9% Uptime</div>
-          <p className="text-[11px] text-slate-500 font-medium">PostgreSQL + Express</p>
+          <p className="text-xs text-slate-500 font-medium">PostgreSQL + Express</p>
         </div>
       </div>
 
@@ -126,7 +126,7 @@ export default function AdminControlCenter({ user, onOpenAI }) {
                   <div>
                     <div className="font-extrabold text-sm text-slate-900 dark:text-white">{v.name}</div>
                     <div className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">{v.role}</div>
-                    <div className="text-[11px] text-slate-400">KCE Class of {v.year}</div>
+                    <div className="text-xs text-slate-400">KCE Class of {v.year}</div>
                   </div>
 
                   {v.status === 'VERIFIED' ? (

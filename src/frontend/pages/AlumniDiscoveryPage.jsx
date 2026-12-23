@@ -162,7 +162,7 @@ export default function AlumniDiscoveryPage({ user: propUser, onOpenAI, setActiv
       <div className="pro-card p-6 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1.5">
           <div className="flex items-center space-x-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 uppercase tracking-wider">
               Verified Mentorship Network
             </span>
             <span className="text-xs text-slate-400 font-bold">• Ranked by Mentorship Impact</span>
@@ -234,7 +234,7 @@ export default function AlumniDiscoveryPage({ user: propUser, onOpenAI, setActiv
 
         {/* Company Quick Filter Pills */}
         <div className="flex items-center space-x-2 pt-2 border-t border-slate-100 dark:border-[#233147] overflow-x-auto pb-1">
-          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider whitespace-nowrap mr-1">Target Company:</span>
+          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider whitespace-nowrap mr-1">Target Company:</span>
           {companies.map(comp => (
             <button
               key={comp}
@@ -279,7 +279,7 @@ export default function AlumniDiscoveryPage({ user: propUser, onOpenAI, setActiv
             >
               {/* Top Leaderboard Badge for #1 */}
               {index === 0 && sortBy === 'impactScore' && (
-                <div className="absolute top-0 right-0 bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider px-3 py-1 rounded-bl-xl shadow-md flex items-center space-x-1">
+                <div className="absolute top-0 right-0 bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-bl-xl shadow-md flex items-center space-x-1">
                   <Flame className="w-3.5 h-3.5 fill-slate-950" />
                   <span>#1 Ranked Alumni Mentor</span>
                 </div>
@@ -292,14 +292,14 @@ export default function AlumniDiscoveryPage({ user: propUser, onOpenAI, setActiv
                   <div className="flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-50 dark:bg-amber-950/90 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 shadow-xs" title="Mentorship Impact Score increases with student interactions">
                     <Zap className="w-4 h-4 text-amber-500 fill-amber-400" />
                     <span>{alum.impactScore || 850} Impact Score</span>
-                    <span className="text-[10px] text-amber-600/80 dark:text-amber-400/80 font-normal">({alum.menteesGuided || 15} Mentees)</span>
+                    <span className="text-xs text-amber-600/80 dark:text-amber-400/80 font-normal">({alum.menteesGuided || 15} Mentees)</span>
                   </div>
 
                   <div className="flex items-center space-x-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
                       {alum.matchScore}% Match
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-[#0d131f] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#253349]">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-[#0d131f] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#253349]">
                       {alum.badgeTier || 'Active Mentor ✨'}
                     </span>
                   </div>
@@ -316,7 +316,7 @@ export default function AlumniDiscoveryPage({ user: propUser, onOpenAI, setActiv
                       alt={alum.name} 
                       className="w-16 h-16 rounded-2xl object-cover ring-2 ring-indigo-500/40 shadow-sm group-hover/profile:ring-indigo-500 transition"
                     />
-                    <span className="absolute -bottom-1 -right-1 bg-emerald-500 text-slate-950 p-1 rounded-full text-[10px]" title="Verified KCE Alum">
+                    <span className="absolute -bottom-1 -right-1 bg-emerald-500 text-slate-950 p-1 rounded-full text-xs" title="Verified KCE Alum">
                       <ShieldCheck className="w-3.5 h-3.5 stroke-[3]" />
                     </span>
                   </div>
@@ -329,7 +329,7 @@ export default function AlumniDiscoveryPage({ user: propUser, onOpenAI, setActiv
                       <Briefcase className="w-3.5 h-3.5 text-indigo-500 flex-none" />
                       <span className="truncate">{alum.title} @ {alum.company}</span>
                     </div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center space-x-2">
+                    <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center space-x-2">
                       <span>KCE Class of {alum.graduationYear}</span>
                       <span>•</span>
                       <span className="flex items-center"><MapPin className="w-3 h-3 mr-0.5 text-slate-400" />{alum.location}</span>
@@ -342,7 +342,7 @@ export default function AlumniDiscoveryPage({ user: propUser, onOpenAI, setActiv
                   <div>
                     <span className="font-bold text-indigo-600 dark:text-indigo-400">Match Insight:</span> {alum.matchReason}
                   </div>
-                  <span className="text-[10px] font-extrabold text-amber-600 dark:text-amber-400 whitespace-nowrap ml-2">
+                  <span className="text-xs font-extrabold text-amber-600 dark:text-amber-400 whitespace-nowrap ml-2">
                     +{alum.impactScore || 850} Impact
                   </span>
                 </div>
@@ -357,7 +357,7 @@ export default function AlumniDiscoveryPage({ user: propUser, onOpenAI, setActiv
                   {alum.skills.map((sk, idx) => (
                     <span 
                       key={idx} 
-                      className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-[#192436] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#253349]"
+                      className="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 dark:bg-[#192436] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#253349]"
                     >
                       {sk}
                     </span>
@@ -452,7 +452,7 @@ export default function AlumniDiscoveryPage({ user: propUser, onOpenAI, setActiv
                   <div>
                     <strong>AI Note Suggestion:</strong> Pre-filled with your target goal details for {user?.targetRole} at {user?.targetCompany}.
                   </div>
-                  <span className="text-[10px] font-extrabold px-2 py-0.5 bg-amber-500 text-slate-950 rounded whitespace-nowrap ml-2">
+                  <span className="text-xs font-extrabold px-2 py-0.5 bg-amber-500 text-slate-950 rounded whitespace-nowrap ml-2">
                     +50 Impact Pts
                   </span>
                 </div>

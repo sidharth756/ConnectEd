@@ -14,6 +14,7 @@ import {
   Building2,
   TrendingUp
 } from 'lucide-react';
+import { jobApi } from '../services/api';
 
 export default function AlumniPortalDashboard({ user, onOpenAI }) {
   const [requests, setRequests] = useState([
@@ -56,9 +57,20 @@ export default function AlumniPortalDashboard({ user, onOpenAI }) {
     }
   };
 
-  const handlePostReferral = (e) => {
+  const handlePostReferral = async (e) => {
     e.preventDefault();
-    if (!jobTitle) return;
+    if (!jobTitle.trim()) return;
+    if (user?.id) {
+      await jobApi.createJob({
+        title: jobTitle.trim(),
+        company: jobCompany.trim() || 'Google',
+        location: 'Hybrid / Remote',
+        type: 'FULL_TIME',
+        description: `Alumni referral opening for ${jobTitle.trim()} at ${jobCompany.trim() || 'Google'}.`,
+        referralAvailable: true,
+        postedById: user.id,
+      });
+    }
     setJobPostedSuccess(true);
     setTimeout(() => {
       setJobPostedSuccess(false);
@@ -67,7 +79,7 @@ export default function AlumniPortalDashboard({ user, onOpenAI }) {
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-8 max-w-6xl mx-auto">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-8 max-w-7xl w-full mx-auto">
       {/* 1. Alumni Header Banner */}
       <div className="pro-card p-6 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-start space-x-4">
@@ -85,7 +97,7 @@ export default function AlumniPortalDashboard({ user, onOpenAI }) {
           <div className="space-y-1">
             <div className="flex items-center space-x-2.5">
               <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">{user?.name || 'Priya Sharma'}</h1>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+              <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
                 ALUMNI MENTOR
               </span>
             </div>
@@ -112,38 +124,38 @@ export default function AlumniPortalDashboard({ user, onOpenAI }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
         <div className="pro-card p-4 rounded-2xl bg-white dark:bg-[#162030] border border-amber-300/60 dark:border-amber-800/60 shadow-sm space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Impact Score</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Impact Score</span>
             <Zap className="w-4 h-4 text-amber-500 fill-amber-400" />
           </div>
           <div className="text-2xl font-extrabold text-amber-600 dark:text-amber-400">⚡ 985 Pts</div>
-          <p className="text-[11px] text-slate-500 font-medium">Ranked #1 Alumni Mentor</p>
+          <p className="text-xs text-slate-500 font-medium">Ranked #1 Alumni Mentor</p>
         </div>
 
         <div className="pro-card p-4 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Mentees Guided</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Mentees Guided</span>
             <Users className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
           </div>
           <div className="text-2xl font-extrabold text-slate-900 dark:text-white">34 Students</div>
-          <p className="text-[11px] text-slate-500 font-medium">System Design & AI Prep</p>
+          <p className="text-xs text-slate-500 font-medium">System Design & AI Prep</p>
         </div>
 
         <div className="pro-card p-4 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Pending Requests</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Pending Requests</span>
             <Clock className="w-4 h-4 text-purple-600 dark:text-purple-400" />
           </div>
           <div className="text-2xl font-extrabold text-purple-600 dark:text-purple-400">2 Requests</div>
-          <p className="text-[11px] text-slate-500 font-medium">Awaiting your response</p>
+          <p className="text-xs text-slate-500 font-medium">Awaiting your response</p>
         </div>
 
         <div className="pro-card p-4 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Referrals Posted</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Referrals Posted</span>
             <Briefcase className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           </div>
           <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">3 Openings</div>
-          <p className="text-[11px] text-slate-500 font-medium">Google & Cloud Teams</p>
+          <p className="text-xs text-slate-500 font-medium">Google & Cloud Teams</p>
         </div>
       </div>
 
@@ -165,7 +177,7 @@ export default function AlumniPortalDashboard({ user, onOpenAI }) {
                 <div key={req.id} className="p-4 rounded-xl bg-slate-50 dark:bg-[#0d131f] border border-slate-200 dark:border-[#253349] space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-extrabold text-sm text-slate-900 dark:text-white">{req.studentName}</span>
-                    <span className="text-[10px] text-slate-400">{req.date}</span>
+                    <span className="text-xs text-slate-400">{req.date}</span>
                   </div>
                   <div className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Goal: {req.goal}</div>
                   <div className="text-xs text-slate-600 dark:text-slate-300">Topic: {req.topic}</div>

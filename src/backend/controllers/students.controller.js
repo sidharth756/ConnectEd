@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { prisma, checkDbConnection } from '../db/client.js';
+import { prisma, checkDbConnection, sanitizeUser } from '../db/client.js';
 
 // Validation Schemas
 const studentCreateSchema = z.object({
@@ -72,7 +72,7 @@ async function getStudents(req, res, next) {
     res.status(200).json({
       success: true,
       count: students.length,
-      data: students,
+      data: students.map(sanitizeUser),
       source: 'database',
     });
   } catch (err) {
@@ -93,11 +93,7 @@ async function getStudentById(req, res, next) {
     const { id } = req.params;
     let student = await prisma.user.findFirst({
       where: {
-        OR: [
-          { id }, 
-          { studentProfile: { id } },
-          { email: { contains: 'alex', mode: 'insensitive' } }
-        ],
+        OR: [{ id }, { studentProfile: { id } }],
         role: 'STUDENT',
       },
       include: {
@@ -107,7 +103,7 @@ async function getStudentById(req, res, next) {
       },
     });
 
-    if (!student) {
+    if (!student && (id === 'user_101' || id === 'student1')) {
       student = await prisma.user.findFirst({
         where: { role: 'STUDENT' },
         orderBy: { createdAt: 'asc' },
@@ -126,7 +122,7 @@ async function getStudentById(req, res, next) {
       });
     }
 
-    res.status(200).json({ success: true, data: student, source: 'database' });
+    res.status(200).json({ success: true, data: sanitizeUser(student), source: 'database' });
   } catch (err) {
     next(err);
   }
@@ -178,7 +174,7 @@ async function createStudent(req, res, next) {
     res.status(201).json({
       success: true,
       message: 'Student profile created successfully',
-      data: student,
+      data: sanitizeUser(student),
       source: 'database',
     });
   } catch (err) {
@@ -197,22 +193,20 @@ async function updateStudent(req, res, next) {
     }
 
     const { id } = req.params;
-    const { name, avatarUrl, major, graduationYear, bio, targetRole, targetCompany, skills, gpa, githubUrl, linkedinUrl } = req.body;
+    const { name, avatarUrl, university, major, graduationYear, bio, targetRole, targetCompany, skills, gpa, githubUrl, linkedinUrl } = req.body;
 
     // Find target student user
-    let user = await prisma.user.findFirst({
-      where: { 
-        OR: [
-          { id }, 
-          { studentProfile: { id } },
-          { email: { contains: 'alex', mode: 'insensitive' } }
-        ]
-      },
-      include: { studentProfile: true }
-    });
+    let user = id
+      ? await prisma.user.findFirst({
+          where: {
+            OR: [{ id }, { studentProfile: { id } }],
+          },
+          include: { studentProfile: true }
+        })
+      : null;
 
-    if (!user) {
-      // Fallback to first student if demo/mock ID passed
+    if (!user && (!id || id === 'user_101' || id === 'student1')) {
+      // Fallback to first student only when demo/mock ID passed
       user = await prisma.user.findFirst({
         where: { role: 'STUDENT' },
         orderBy: { createdAt: 'asc' },
@@ -236,6 +230,7 @@ async function updateStudent(req, res, next) {
         studentProfile: {
           upsert: {
             create: {
+              university: university || '',
               major: major || 'Computer Science',
               graduationYear: graduationYear ? Number(graduationYear) : 2026,
               bio: bio || '',
@@ -247,6 +242,7 @@ async function updateStudent(req, res, next) {
               linkedinUrl: linkedinUrl || '',
             },
             update: {
+              ...(university !== undefined && { university }),
               ...(major !== undefined && { major }),
               ...(graduationYear !== undefined && { graduationYear: Number(graduationYear) }),
               ...(bio !== undefined && { bio }),
@@ -266,7 +262,7 @@ async function updateStudent(req, res, next) {
     res.status(200).json({
       success: true,
       message: 'Student profile updated in database successfully',
-      data: updatedUser,
+      data: sanitizeUser(updatedUser),
       source: 'database',
     });
   } catch (err) {

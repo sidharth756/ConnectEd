@@ -79,7 +79,7 @@ export default function LandingPage({ onOpenAuth, onQuickDemo }) {
   ];
 
   return (
-    <div className="space-y-16 py-8 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div className="space-y-16 py-8 px-4 sm:px-6 lg:px-8 max-w-7xl w-full mx-auto">
       {/* 1. Hero Section */}
       <section className="text-center space-y-6 pt-6 sm:pt-12">
         <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">
@@ -177,8 +177,8 @@ export default function LandingPage({ onOpenAuth, onQuickDemo }) {
                 <img src={item.avatar} alt={item.name} className="w-10 h-10 rounded-lg object-cover ring-1 ring-slate-300 dark:ring-slate-700" />
                 <div>
                   <h4 className="font-bold text-slate-900 dark:text-white text-xs">{item.name}</h4>
-                  <p className="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">{item.role} @ {item.company}</p>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400">{item.college}</p>
+                  <p className="text-xs text-indigo-600 dark:text-indigo-400 font-medium">{item.role} @ {item.company}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{item.college}</p>
                 </div>
               </div>
             </div>

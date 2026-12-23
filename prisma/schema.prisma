@@ -47,6 +47,7 @@ model StudentProfile {
   userId         String   @unique
   user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   major          String?
+  university     String?
   graduationYear Int?
   bio            String?
   targetRole     String?
@@ -72,6 +73,7 @@ model AlumniProfile {
   graduationYear    Int?
   yearsOfExperience Int?     @default(0)
   major             String?
+  university        String?
   degree            String?
   location          String?
   bio               String?

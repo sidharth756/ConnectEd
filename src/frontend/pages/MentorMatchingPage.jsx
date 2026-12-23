@@ -172,21 +172,21 @@ export default function MentorMatchingPage({ user: propUser, onOpenAI, onStartCh
 
     if (isMentorship && isReferral) {
       return (
-        <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 flex items-center space-x-1 shadow-xs">
+        <span className="px-2.5 py-1 rounded-full text-xs font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 flex items-center space-x-1 shadow-xs">
           <Sparkles className="w-3 h-3 text-indigo-500" />
           <span>Mentorship & Referral</span>
         </span>
       );
     } else if (isReferral) {
       return (
-        <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 flex items-center space-x-1 shadow-xs">
+        <span className="px-2.5 py-1 rounded-full text-xs font-extrabold bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 flex items-center space-x-1 shadow-xs">
           <Gift className="w-3 h-3 text-purple-500" />
           <span>Referral Only</span>
         </span>
       );
     }
     return (
-      <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center space-x-1 shadow-xs">
+      <span className="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center space-x-1 shadow-xs">
         <UserCheck className="w-3 h-3 text-emerald-500" />
         <span>Available for Mentorship</span>
       </span>
@@ -203,7 +203,7 @@ export default function MentorMatchingPage({ user: propUser, onOpenAI, onStartCh
       <div className="pro-card p-6 rounded-2xl bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
           <div className="flex items-center space-x-2.5">
-            <span className="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-50 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 uppercase tracking-wider flex items-center space-x-1">
+            <span className="px-3 py-0.5 rounded-full text-xs font-extrabold bg-amber-50 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 uppercase tracking-wider flex items-center space-x-1">
               <Zap className="w-3 h-3 text-amber-500 fill-amber-400" />
               <span>Verified KCE Alumni Network</span>
             </span>
@@ -255,7 +255,7 @@ export default function MentorMatchingPage({ user: propUser, onOpenAI, onStartCh
                 }`}
               >
                 <span>{tab.label}</span>
-                <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${availabilityFilter === tab.id ? 'bg-indigo-700 text-white' : 'bg-slate-200 dark:bg-[#1f2d45] text-slate-500 dark:text-slate-400'}`}>
+                <span className={`px-1.5 py-0.2 rounded-full text-xs ${availabilityFilter === tab.id ? 'bg-indigo-700 text-white' : 'bg-slate-200 dark:bg-[#1f2d45] text-slate-500 dark:text-slate-400'}`}>
                   {tab.count}
                 </span>
               </button>
@@ -327,7 +327,7 @@ export default function MentorMatchingPage({ user: propUser, onOpenAI, onStartCh
                           alt={m.name} 
                           className="w-14 h-14 rounded-2xl object-cover ring-2 ring-indigo-500/40 shadow-sm" 
                         />
-                        <span className="absolute -bottom-1 -right-1 bg-emerald-500 text-slate-950 p-0.5 rounded-full text-[9px] shadow" title="Verified KCE Alum">
+                        <span className="absolute -bottom-1 -right-1 bg-emerald-500 text-slate-950 p-0.5 rounded-full text-xs shadow" title="Verified KCE Alum">
                           <ShieldCheck className="w-3.5 h-3.5 stroke-[3]" />
                         </span>
                       </div>
@@ -335,20 +335,20 @@ export default function MentorMatchingPage({ user: propUser, onOpenAI, onStartCh
                       <div className="space-y-1">
                         <div className="flex items-center space-x-2">
                           <h3 className="font-extrabold text-base text-slate-900 dark:text-white leading-tight">{m.name}</h3>
-                          <span className="text-[10px] font-bold text-slate-400 hidden sm:inline">• KCE '{(m.graduationYear || 2021).toString().slice(-2)}</span>
+                          <span className="text-xs font-bold text-slate-400 hidden sm:inline">• KCE '{(m.graduationYear || 2021).toString().slice(-2)}</span>
                         </div>
                         <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center space-x-1">
                           <Briefcase className="w-3.5 h-3.5 text-indigo-500" />
                           <span>{m.title} @ {m.company}</span>
                         </p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                           {m.degree || 'B.E. Computer Science'} • {m.location || 'India'}
                         </p>
                       </div>
                     </div>
 
                     {/* Mentorship Impact Badge */}
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-50 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 flex items-center space-x-1 flex-none shadow-xs">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-50 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 flex items-center space-x-1 flex-none shadow-xs">
                       <Zap className="w-3 h-3 text-amber-500 fill-amber-400" />
                       <span>{m.impactScore || 850} Impact</span>
                     </span>
@@ -357,7 +357,7 @@ export default function MentorMatchingPage({ user: propUser, onOpenAI, onStartCh
                   {/* Availability Badge Row */}
                   <div className="flex items-center justify-between pt-1">
                     {renderAvailabilityBadge(availText)}
-                    <span className="text-[10px] font-bold text-slate-400 flex items-center space-x-1">
+                    <span className="text-xs font-bold text-slate-400 flex items-center space-x-1">
                       <Clock className="w-3 h-3 text-slate-400" />
                       <span>Responds in &lt; 2 hrs</span>
                     </span>
@@ -374,20 +374,20 @@ export default function MentorMatchingPage({ user: propUser, onOpenAI, onStartCh
                     </div>
 
                     {m.matchReason && (
-                      <p className="text-[11px] text-slate-700 dark:text-slate-300 font-medium leading-relaxed bg-white dark:bg-[#162030] p-2 rounded-lg border border-slate-200/80 dark:border-[#253349]">
+                      <p className="text-xs text-slate-700 dark:text-slate-300 font-medium leading-relaxed bg-white dark:bg-[#162030] p-2 rounded-lg border border-slate-200/80 dark:border-[#253349]">
                         <span className="font-extrabold text-indigo-600 dark:text-indigo-400">💡 Match Reason:</span> {m.matchReason}
                       </p>
                     )}
 
                     <div className="flex flex-wrap gap-1.5">
-                      <span className="text-[10px] px-2 py-0.5 rounded-md bg-white dark:bg-[#162030] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#253349] font-bold">
+                      <span className="text-xs px-2 py-0.5 rounded-md bg-white dark:bg-[#162030] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#253349] font-bold">
                         ✓ KCE Alum
                       </span>
-                      <span className="text-[10px] px-2 py-0.5 rounded-md bg-white dark:bg-[#162030] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#253349] font-bold">
+                      <span className="text-xs px-2 py-0.5 rounded-md bg-white dark:bg-[#162030] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#253349] font-bold">
                         ✓ {m.menteesGuided || 15}+ Mentees Guided
                       </span>
                       {m.company && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-md bg-white dark:bg-[#162030] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#253349] font-bold">
+                        <span className="text-xs px-2 py-0.5 rounded-md bg-white dark:bg-[#162030] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#253349] font-bold">
                           ✓ {m.company} Verified
                         </span>
                       )}
@@ -397,7 +397,7 @@ export default function MentorMatchingPage({ user: propUser, onOpenAI, onStartCh
                   {/* Skills List */}
                   <div className="flex flex-wrap gap-1.5">
                     {(m.skills || ['Python', 'System Design', 'React']).slice(0, 4).map((sk, idx) => (
-                      <span key={idx} className="text-[10px] px-2.5 py-0.5 rounded-lg bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/50 font-bold">
+                      <span key={idx} className="text-xs px-2.5 py-0.5 rounded-lg bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/50 font-bold">
                         {sk}
                       </span>
                     ))}
@@ -538,7 +538,7 @@ export default function MentorMatchingPage({ user: propUser, onOpenAI, onStartCh
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">Personalized Message</label>
-                    <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold flex items-center space-x-1 cursor-pointer hover:underline" onClick={() => setCustomNote(`Hi ${selectedMentor.name.split(' ')[0]},\n\nI am currently a student at KCE targeting a role as ${propUser?.targetRole || 'Software Engineer'} at ${selectedMentor.company}. I would appreciate your guidance on interview preparation.\n\nBest regards,\n${propUser?.name || 'Alex'}`)}>
+                    <span className="text-xs text-indigo-600 dark:text-indigo-400 font-bold flex items-center space-x-1 cursor-pointer hover:underline" onClick={() => setCustomNote(`Hi ${selectedMentor.name.split(' ')[0]},\n\nI am currently a student at KCE targeting a role as ${propUser?.targetRole || 'Software Engineer'} at ${selectedMentor.company}. I would appreciate your guidance on interview preparation.\n\nBest regards,\n${propUser?.name || 'Alex'}`)}>
                       <Sparkles className="w-3 h-3" />
                       <span>Auto-fill Note</span>
                     </span>

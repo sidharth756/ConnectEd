@@ -28,7 +28,7 @@ function renderInlineMarkdown(str) {
     }
     if (part.startsWith('`') && part.endsWith('`')) {
       return (
-        <code key={idx} className="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 font-mono text-[11px] border border-indigo-200/50 dark:border-indigo-800/50">
+        <code key={idx} className="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 font-mono text-xs border border-indigo-200/50 dark:border-indigo-800/50">
           {part.slice(1, -1)}
         </code>
       );
@@ -56,7 +56,7 @@ function formatCopilotMessageContent(text) {
       renderedElements.push(
         <ul key={`list_${keyPrefix}`} className="my-2 space-y-1.5 pl-0.5">
           {currentListItems.map((item, idx) => (
-            <li key={idx} className="flex items-start space-x-2 text-[12px] leading-relaxed text-slate-700 dark:text-slate-200">
+            <li key={idx} className="flex items-start space-x-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 flex-none mt-1.5 shadow-xs" />
               <span className="flex-1">{renderInlineMarkdown(item)}</span>
             </li>
@@ -76,13 +76,13 @@ function formatCopilotMessageContent(text) {
       return;
     }
 
-    // Check for Headings: ### H3 or ## H2
-    if (trimmed.startsWith('### ') || trimmed.startsWith('## ')) {
+    // Check for Headings: # H1, ## H2, or ### H3
+    if (trimmed.startsWith('### ') || trimmed.startsWith('## ') || trimmed.startsWith('# ')) {
       flushList(index);
-      const title = trimmed.replace(/^#{2,3}\s+/, '');
+      const title = trimmed.replace(/^#{1,3}\s+/, '');
       renderedElements.push(
         <div key={`h3_${index}`} className="mt-3.5 mb-2 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/70 first:border-t-0 first:pt-0">
-          <h4 className="font-extrabold text-[13px] tracking-tight text-indigo-600 dark:text-indigo-400 flex items-center space-x-1.5">
+          <h4 className="font-extrabold text-sm tracking-tight text-indigo-600 dark:text-indigo-400 flex items-center space-x-1.5">
             <span>{renderInlineMarkdown(title)}</span>
           </h4>
         </div>
@@ -95,7 +95,7 @@ function formatCopilotMessageContent(text) {
       flushList(index);
       const title = trimmed.replace(/^#{4}\s+/, '');
       renderedElements.push(
-        <h5 key={`h4_${index}`} className="font-extrabold text-[12px] text-slate-900 dark:text-slate-100 mt-2.5 mb-1.5">
+        <h5 key={`h4_${index}`} className="font-extrabold text-sm text-slate-900 dark:text-slate-100 mt-2.5 mb-1.5">
           {renderInlineMarkdown(title)}
         </h5>
       );
@@ -112,7 +112,7 @@ function formatCopilotMessageContent(text) {
     // Normal paragraph line
     flushList(index);
     renderedElements.push(
-      <p key={`p_${index}`} className="text-[12px] leading-relaxed text-slate-700 dark:text-slate-200 mb-1">
+      <p key={`p_${index}`} className="text-sm leading-relaxed text-slate-700 dark:text-slate-200 mb-1">
         {renderInlineMarkdown(trimmed)}
       </p>
     );
@@ -182,7 +182,7 @@ export default function AINetworkingAssistant({ isOpen, onClose }) {
   };
 
   return (
-    <div className="fixed inset-y-0 right-0 z-50 w-full sm:w-[420px] bg-white dark:bg-[#162030] border-l border-slate-200 dark:border-[#233147] shadow-2xl flex flex-col justify-between transition-all duration-300">
+    <div className="fixed inset-y-0 right-0 z-50 w-full sm:w-[460px] bg-white dark:bg-[#162030] border-l border-slate-200 dark:border-[#233147] shadow-2xl flex flex-col justify-between transition-all duration-300">
       {/* Header */}
       <div className="px-5 py-3.5 border-b border-slate-200 dark:border-[#233147] flex items-center justify-between bg-slate-50 dark:bg-[#131c2e]">
         <div className="flex items-center space-x-3">
@@ -193,7 +193,7 @@ export default function AINetworkingAssistant({ isOpen, onClose }) {
             <h3 className="font-extrabold text-sm text-slate-900 dark:text-white flex items-center">
               ConnectEd Career Copilot
             </h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Mentorship & Outreach Guidance Assistant</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Mentorship & Outreach Guidance Assistant</p>
           </div>
         </div>
         <button 
@@ -212,7 +212,7 @@ export default function AINetworkingAssistant({ isOpen, onClose }) {
             <button
               key={idx}
               onClick={() => handleSend(qp.query)}
-              className="flex-none flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-white dark:bg-[#162030] hover:bg-slate-200 dark:hover:bg-[#1f2d45] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#253349] text-[11px] font-bold shadow-sm transition"
+              className="flex-none flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-white dark:bg-[#162030] hover:bg-slate-200 dark:hover:bg-[#1f2d45] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#253349] text-xs font-bold shadow-sm transition"
             >
               <Icon className="w-3 h-3 text-indigo-600 dark:text-indigo-400" />
               <span>{qp.label}</span>
@@ -233,7 +233,7 @@ export default function AINetworkingAssistant({ isOpen, onClose }) {
               key={msg.id}
               className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
             >
-              <div className="flex items-center space-x-1 text-[10px] text-slate-500 dark:text-slate-400 mb-1 px-1 font-bold">
+              <div className="flex items-center space-x-1 text-xs text-slate-500 dark:text-slate-400 mb-1 px-1 font-bold">
                 <span>{msg.sender === 'user' ? 'You' : 'ConnectEd Copilot'}</span>
                 <span>•</span>
                 <span>{msg.timestamp}</span>
@@ -244,9 +244,9 @@ export default function AINetworkingAssistant({ isOpen, onClose }) {
                   : 'bg-white dark:bg-[#162030] text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-[#233147] shadow-sm dark:shadow-md'
               }`}>
                 {msg.sender === 'assistant' && (
-                  <div className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 mb-2.5 border border-indigo-500/20">
+                  <div className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-xs font-extrabold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 mb-2.5 border border-indigo-500/20">
                     <Sparkles className="w-2.5 h-2.5" />
-                    <span>Granite 4.2 RAG Engine</span>
+                    <span>{msg.source || 'ConnectEd AI RAG Engine'}</span>
                   </div>
                 )}
 
@@ -260,11 +260,11 @@ export default function AINetworkingAssistant({ isOpen, onClose }) {
                 {alumniList.length > 0 && (
                   <div className="mt-3 space-y-2 pt-2.5 border-t border-slate-200 dark:border-[#233147]">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block">
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block">
                         Suggested Alumni Matches ({alumniList.length})
                       </span>
                       {alumniList.length > 2 && (
-                        <span className="text-[9px] font-bold text-slate-400">
+                        <span className="text-xs font-bold text-slate-400">
                           Showing {visibleAlumni.length} of {alumniList.length}
                         </span>
                       )}
@@ -287,10 +287,10 @@ export default function AINetworkingAssistant({ isOpen, onClose }) {
                                 <h4 className="font-extrabold text-slate-900 dark:text-white text-xs truncate group-hover/alum:text-indigo-500 transition">
                                   {alum.name}
                                 </h4>
-                                <p className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 truncate">
+                                <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400 truncate">
                                   {alum.title || alum.role} @ {alum.company}
                                 </p>
-                                <div className="flex items-center space-x-1.5 text-[9px] text-slate-500 dark:text-slate-400 font-medium">
+                                <div className="flex items-center space-x-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
                                   <span className="text-amber-600 dark:text-amber-400 font-bold">⚡ {alum.impactScore || 850} Impact</span>
                                   <span>•</span>
                                   <span className="text-emerald-600 dark:text-emerald-400 font-bold">{alum.matchScore || 90}% Match</span>
@@ -303,14 +303,14 @@ export default function AINetworkingAssistant({ isOpen, onClose }) {
                                 e.stopPropagation();
                                 setSelectedAlumniForModal(alum);
                               }}
-                              className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-[10px] shadow-sm transition flex-none active:scale-95"
+                              className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs shadow-sm transition flex-none active:scale-95"
                             >
                               View Profile
                             </button>
                           </div>
 
                           {alum.matchReason && (
-                            <div className="p-2 rounded-lg bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/60 dark:border-indigo-800/40 text-[10px] text-indigo-950 dark:text-indigo-200 font-medium leading-normal flex items-start space-x-1.5">
+                            <div className="p-2 rounded-lg bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/60 dark:border-indigo-800/40 text-xs text-indigo-950 dark:text-indigo-200 font-medium leading-normal flex items-start space-x-1.5">
                               <Sparkles className="w-3 h-3 text-indigo-500 flex-none mt-0.5" />
                               <p className="line-clamp-2">
                                 <span className="font-extrabold">Match Reason:</span> {alum.matchReason}
@@ -325,7 +325,7 @@ export default function AINetworkingAssistant({ isOpen, onClose }) {
                     {alumniList.length > 2 && (
                       <button
                         onClick={() => setExpandedMessages(prev => ({ ...prev, [msg.id]: !prev[msg.id] }))}
-                        className="w-full py-1.5 px-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 font-extrabold text-[11px] flex items-center justify-center space-x-1.5 transition shadow-xs mt-2"
+                        className="w-full py-1.5 px-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 font-extrabold text-xs flex items-center justify-center space-x-1.5 transition shadow-xs mt-2"
                       >
                         <span>{isExpanded ? 'Show Less' : `See More Alumni Matches (+${alumniList.length - 2} more)`}</span>
                         {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -337,7 +337,7 @@ export default function AINetworkingAssistant({ isOpen, onClose }) {
                 {msg.sender === 'assistant' && (
                   <button 
                     onClick={() => handleCopy(msg.id, msg.text)}
-                    className="mt-2.5 pt-2 border-t border-slate-200 dark:border-[#233147] w-full flex items-center justify-end text-[11px] text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 font-bold transition"
+                    className="mt-2.5 pt-2 border-t border-slate-200 dark:border-[#233147] w-full flex items-center justify-end text-xs text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 font-bold transition"
                   >
                     {copiedId === msg.id ? (
                       <>

@@ -124,7 +124,7 @@ export default function AlumniChatModal({ isOpen, onClose, alumni, initialMessag
                 alt={alumni.name} 
                 className="w-11 h-11 rounded-xl object-cover ring-2 ring-indigo-500/40"
               />
-              <span className="absolute -bottom-1 -right-1 bg-emerald-500 text-slate-950 p-0.5 rounded-full text-[9px]">
+              <span className="absolute -bottom-1 -right-1 bg-emerald-500 text-slate-950 p-0.5 rounded-full text-xs">
                 <ShieldCheck className="w-3 h-3 stroke-[3]" />
               </span>
             </div>
@@ -132,7 +132,7 @@ export default function AlumniChatModal({ isOpen, onClose, alumni, initialMessag
             <div>
               <div className="flex items-center space-x-2">
                 <h3 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">{alumni.name}</h3>
-                <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                <span className="px-2 py-0.5 rounded-md text-xs font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
                   Verified KCE Alum
                 </span>
               </div>
@@ -159,7 +159,7 @@ export default function AlumniChatModal({ isOpen, onClose, alumni, initialMessag
             <MessageSquare className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
             <span>Direct 1-on-1 Mentorship Thread Initialized via Outreach Request</span>
           </div>
-          <span className="text-[10px] font-bold px-2 py-0.5 bg-indigo-600 text-white rounded-full">
+          <span className="text-xs font-bold px-2 py-0.5 bg-indigo-600 text-white rounded-full">
             Active
           </span>
         </div>
@@ -183,7 +183,7 @@ export default function AlumniChatModal({ isOpen, onClose, alumni, initialMessag
 
                 <div className={`max-w-[82%] sm:max-w-[75%] space-y-1 ${isStudent ? 'items-end' : 'items-start'}`}>
                   {msg.isInitialRequest && (
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 px-1">
+                    <div className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 px-1">
                       📨 Initial Outreach Request Note
                     </div>
                   )}
@@ -198,7 +198,7 @@ export default function AlumniChatModal({ isOpen, onClose, alumni, initialMessag
                     <p>{msg.text}</p>
                   </div>
 
-                  <div className={`flex items-center space-x-1 text-[10px] text-slate-400 px-1 ${isStudent ? 'justify-end' : 'justify-start'}`}>
+                  <div className={`flex items-center space-x-1 text-xs text-slate-400 px-1 ${isStudent ? 'justify-end' : 'justify-start'}`}>
                     <span>{msg.timestamp}</span>
                     {isStudent && <CheckCheck className="w-3 h-3 text-indigo-300" />}
                   </div>
@@ -222,7 +222,7 @@ export default function AlumniChatModal({ isOpen, onClose, alumni, initialMessag
                 <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-bounce"></span>
                 <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-bounce [animation-delay:0.2s]"></span>
                 <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-bounce [animation-delay:0.4s]"></span>
-                <span className="text-[10px] ml-1 font-medium text-slate-400">{alumni.name} is typing...</span>
+                <span className="text-xs ml-1 font-medium text-slate-400">{alumni.name} is typing...</span>
               </div>
             </div>
           )}

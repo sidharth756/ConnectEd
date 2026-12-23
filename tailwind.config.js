@@ -36,6 +36,11 @@ export default {
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },
+      fontSize: {
+        xs: ['0.8125rem', { lineHeight: '1.25rem' }],   // 13px (up from 12px for readability)
+        sm: ['0.9375rem', { lineHeight: '1.45rem' }],   // 15px (up from 14px for comfort)
+        base: ['1rem', { lineHeight: '1.6rem' }],       // 16px
+      },
       boxShadow: {
         'subtle': '0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px 0 rgba(15, 23, 42, 0.03)',
         'card': '0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04)',

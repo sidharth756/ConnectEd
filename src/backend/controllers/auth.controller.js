@@ -9,9 +9,14 @@ export const registerSchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(100, 'Name is too long'),
   email: z.string().trim().email('Invalid email address'),
   password: z.string().min(6, 'Password must be at least 6 characters long'),
+  university: z.string().trim().min(2, 'College / University name is required').max(160, 'College name is too long'),
+  graduationYear: z.coerce.number().int().min(1970, 'Enter a valid graduation year').max(2035, 'Enter a valid graduation year'),
   role: z.enum(['STUDENT', 'ALUMNI', 'ADMIN'], {
     errorMap: () => ({ message: 'Role must be STUDENT, ALUMNI, or ADMIN' }),
   }).default('STUDENT'),
+  major: z.string().trim().max(120).optional().default(''),
+  targetRole: z.string().trim().max(120).optional().default(''),
+  targetCompany: z.string().trim().max(120).optional().default(''),
 });
 
 export const loginSchema = z.object({
@@ -39,7 +44,7 @@ function generateToken(user) {
  */
 export async function register(req, res, next) {
   try {
-    const { name, email, password, role, major, graduationYear, targetRole, targetCompany } = req.body;
+    const { name, email, password, role, university, major, graduationYear, targetRole, targetCompany } = req.body;
     const normalizedEmail = email.toLowerCase().trim();
 
     // Check if email already exists
@@ -70,6 +75,7 @@ export async function register(req, res, next) {
         ...((!role || role === 'STUDENT') && {
           studentProfile: {
             create: {
+              university: university || '',
               major: major || '',
               graduationYear: Number(graduationYear) || (new Date().getFullYear() + 4),
               targetRole: targetRole || '',
@@ -80,9 +86,10 @@ export async function register(req, res, next) {
         ...(role === 'ALUMNI' && {
           alumniProfile: {
             create: {
+              university: university || '',
               major: major || '',
               graduationYear: Number(graduationYear) || 2020,
-              currentRole: targetRole || '',
+              role: targetRole || '',
               company: targetCompany || '',
             },
           },
@@ -118,6 +125,10 @@ export async function login(req, res, next) {
 
     const user = await prisma.user.findUnique({
       where: { email: normalizedEmail },
+      include: {
+        studentProfile: true,
+        alumniProfile: true,
+      },
     });
 
     // Check generic invalid credentials (never reveal if email vs password was wrong)
@@ -153,6 +164,9 @@ export async function login(req, res, next) {
         name: user.name,
         email: user.email,
         role: user.role,
+        avatarUrl: user.avatarUrl,
+        studentProfile: user.studentProfile,
+        alumniProfile: user.alumniProfile,
       },
     });
   } catch (err) {

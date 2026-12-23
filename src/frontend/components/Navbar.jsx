@@ -71,31 +71,31 @@ export default function Navbar({
             <span className="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
               Connect<span className="text-indigo-600 dark:text-indigo-400">Ed</span>
             </span>
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
               Alumni Platform
             </span>
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block font-medium">Bridging Students & Alumni through Mentorship</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400 hidden sm:block font-medium">Bridging Students & Alumni through Mentorship</p>
         </div>
       </div>
 
       {/* Right Action Controls */}
       <div className="flex items-center space-x-2.5 flex-none">
-        {/* Stone Light / Dark Theme Switcher Button */}
+        {/* Light / Dark Theme Switcher Button */}
         <button 
           onClick={onToggleTheme}
-          className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0d131f] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#1f2d45] border border-slate-300 dark:border-[#253349] transition flex items-center space-x-1.5 text-xs font-bold shadow-sm"
-          title={`Switch to ${theme === 'dark' ? 'Stone Light' : 'Executive Dark'} Mode`}
+          className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#0d131f] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#1f2d45] border border-slate-300 dark:border-[#253349] transition flex items-center space-x-2 text-xs font-semibold shadow-sm"
+          title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
         >
           {theme === 'dark' ? (
             <>
               <Sun className="w-4 h-4 text-amber-400" />
-              <span className="hidden sm:inline text-[11px]">Stone Light</span>
+              <span className="hidden sm:inline">Light Mode</span>
             </>
           ) : (
             <>
               <Moon className="w-4 h-4 text-indigo-600" />
-              <span className="hidden sm:inline text-[11px]">Executive Dark</span>
+              <span className="hidden sm:inline">Dark Mode</span>
             </>
           )}
         </button>
@@ -119,7 +119,7 @@ export default function Navbar({
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 bg-rose-500 text-white rounded-full text-[9px] font-extrabold flex items-center justify-center shadow-sm animate-pulse">
+              <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 bg-rose-500 text-white rounded-full text-[11px] font-bold flex items-center justify-center shadow-sm">
                 {unreadCount}
               </span>
             )}
@@ -131,7 +131,7 @@ export default function Navbar({
                 <div className="flex items-center space-x-2">
                   <h3 className="font-extrabold text-sm text-slate-900 dark:text-white">Notifications</h3>
                   {unreadCount > 0 && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
                       {unreadCount} new
                     </span>
                   )}
@@ -141,7 +141,7 @@ export default function Navbar({
                     onClick={() => {
                       if (onMarkAllNotificationsRead) onMarkAllNotificationsRead();
                     }}
-                    className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+                    className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
                   >
                     Mark all read
                   </button>
@@ -174,9 +174,9 @@ export default function Navbar({
                       <div className="space-y-0.5 flex-1 min-w-0">
                         <div className="flex items-center justify-between">
                           <span className="font-extrabold text-slate-900 dark:text-white truncate">{n.title}</span>
-                          <span className="text-[10px] text-slate-400 flex-none ml-2">{n.time}</span>
+                          <span className="text-xs text-slate-400 flex-none ml-2">{n.time}</span>
                         </div>
-                        <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">{n.message}</p>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-snug">{n.message}</p>
                       </div>
                     </div>
                   ))
@@ -199,22 +199,24 @@ export default function Navbar({
                 className="w-8 h-8 rounded-xl object-cover ring-2 ring-indigo-500/40" 
               />
               <div className="hidden lg:block text-left">
-                <div className="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center">
+                <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 flex items-center leading-tight">
                   {activeUser.name}
-                  <ShieldCheck className="w-3.5 h-3.5 ml-1 text-emerald-600 dark:text-emerald-400" />
+                  <ShieldCheck className="w-4 h-4 ml-1 text-emerald-600 dark:text-emerald-400" />
                 </div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400">KCE • Class of {activeUser?.graduationYear || 2026}</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 max-w-[200px] truncate">
+                  {activeUser.university ? activeUser.university : 'KCE'} • {activeUser?.graduationYear || 2026}
+                </div>
               </div>
               <ChevronDown className="w-3.5 h-3.5 text-slate-400 hidden sm:block" />
             </button>
 
             {/* Profile Dropdown Menu */}
             {isProfileMenuOpen && (
-              <div className="absolute right-0 top-12 z-50 w-60 bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] rounded-2xl shadow-xl p-2 space-y-1 text-xs animate-in fade-in zoom-in-95">
-                <div className="px-3 py-2 border-b border-slate-100 dark:border-[#233147]">
+              <div className="absolute right-0 top-14 z-50 w-72 bg-white dark:bg-[#162030] border border-slate-200 dark:border-[#233147] rounded-2xl shadow-xl p-2.5 space-y-1 text-sm animate-in fade-in zoom-in-95">
+                <div className="px-3 py-2.5 border-b border-slate-100 dark:border-[#233147]">
                   <div className="font-bold text-slate-900 dark:text-white">{activeUser.name}</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{activeUser.email}</div>
-                  <div className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold mt-0.5 capitalize">{activeUser.role} • {activeUser.university || 'KCE'}</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 truncate">{activeUser.email}</div>
+                  <div className="text-xs text-indigo-600 dark:text-indigo-400 font-medium mt-0.5 capitalize">{activeUser.role} • {activeUser.university || 'Karpagam College of Engineering'}</div>
                 </div>
 
                 <button 

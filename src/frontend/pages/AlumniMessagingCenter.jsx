@@ -157,7 +157,7 @@ export default function AlumniMessagingCenter({ user, onOpenAI, initialAlumni, i
   });
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto h-[calc(100vh-5rem)] flex flex-col">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto min-h-[640px] lg:h-[calc(100vh-5.5rem)] flex flex-col">
       {/* Header Banner */}
       <div className="flex-none flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-[#162030] p-6 rounded-2xl border border-slate-200 dark:border-[#233147] shadow-sm">
         <div>
@@ -201,19 +201,19 @@ export default function AlumniMessagingCenter({ user, onOpenAI, initialAlumni, i
             <div className="flex bg-slate-100 dark:bg-[#0d131f] p-1 rounded-xl text-xs font-semibold">
               <button 
                 onClick={() => setFilterTab('all')}
-                className={`flex-1 py-1 rounded-lg text-[11px] transition ${filterTab === 'all' ? 'bg-white dark:bg-[#162030] text-slate-900 dark:text-white shadow-xs font-bold' : 'text-slate-500'}`}
+                className={`flex-1 py-1 rounded-lg text-xs transition ${filterTab === 'all' ? 'bg-white dark:bg-[#162030] text-slate-900 dark:text-white shadow-xs font-bold' : 'text-slate-500'}`}
               >
                 All ({requests.length})
               </button>
               <button 
                 onClick={() => setFilterTab('accepted')}
-                className={`flex-1 py-1 rounded-lg text-[11px] transition ${filterTab === 'accepted' ? 'bg-white dark:bg-[#162030] text-emerald-600 dark:text-emerald-400 shadow-xs font-bold' : 'text-slate-500'}`}
+                className={`flex-1 py-1 rounded-lg text-xs transition ${filterTab === 'accepted' ? 'bg-white dark:bg-[#162030] text-emerald-600 dark:text-emerald-400 shadow-xs font-bold' : 'text-slate-500'}`}
               >
                 Connected ({requests.filter(r => r.status === 'ACCEPTED').length})
               </button>
               <button 
                 onClick={() => setFilterTab('pending')}
-                className={`flex-1 py-1 rounded-lg text-[11px] transition ${filterTab === 'pending' ? 'bg-white dark:bg-[#162030] text-amber-600 dark:text-amber-400 shadow-xs font-bold' : 'text-slate-500'}`}
+                className={`flex-1 py-1 rounded-lg text-xs transition ${filterTab === 'pending' ? 'bg-white dark:bg-[#162030] text-amber-600 dark:text-amber-400 shadow-xs font-bold' : 'text-slate-500'}`}
               >
                 Pending ({requests.filter(r => r.status === 'PENDING').length})
               </button>
@@ -262,17 +262,17 @@ export default function AlumniMessagingCenter({ user, onOpenAI, initialAlumni, i
                       <div className="min-w-0 flex-1 space-y-0.5">
                         <div className="flex items-center justify-between">
                           <h4 className="font-extrabold text-xs text-slate-900 dark:text-white truncate">{req.alumniName}</h4>
-                          <span className="text-[10px] text-slate-400 flex-none">{req.sentAt}</span>
+                          <span className="text-xs text-slate-400 flex-none">{req.sentAt}</span>
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{req.alumniTitle} @ {req.alumniCompany}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{req.alumniTitle} @ {req.alumniCompany}</p>
                         
                         <div className="pt-0.5 flex items-center space-x-1.5">
                           {isAccepted ? (
-                            <span className="px-2 py-0.2 rounded text-[9px] font-extrabold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                            <span className="px-2 py-0.2 rounded text-xs font-extrabold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                               ✅ Connected & Chat Active
                             </span>
                           ) : (
-                            <span className="px-2 py-0.2 rounded text-[9px] font-extrabold bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                            <span className="px-2 py-0.2 rounded text-xs font-extrabold bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
                               ⌛ Pending Approval
                             </span>
                           )}
@@ -306,7 +306,7 @@ export default function AlumniMessagingCenter({ user, onOpenAI, initialAlumni, i
                       alt={activeRequest.alumniName} 
                       className="w-11 h-11 rounded-xl object-cover ring-2 ring-indigo-500/40" 
                     />
-                    <span className={`absolute -bottom-1 -right-1 p-0.5 rounded-full text-[9px] ${activeRequest.status === 'ACCEPTED' ? 'bg-emerald-500 text-slate-950' : 'bg-amber-500 text-slate-950'}`}>
+                    <span className={`absolute -bottom-1 -right-1 p-0.5 rounded-full text-xs ${activeRequest.status === 'ACCEPTED' ? 'bg-emerald-500 text-slate-950' : 'bg-amber-500 text-slate-950'}`}>
                       <ShieldCheck className="w-3 h-3 stroke-[3]" />
                     </span>
                   </div>
@@ -314,7 +314,7 @@ export default function AlumniMessagingCenter({ user, onOpenAI, initialAlumni, i
                   <div>
                     <div className="flex items-center space-x-2">
                       <h3 className="font-extrabold text-base text-slate-900 dark:text-white">{activeRequest.alumniName}</h3>
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                      <span className="px-2 py-0.5 rounded-md text-xs font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
                         KCE Alum
                       </span>
                     </div>
@@ -356,7 +356,7 @@ export default function AlumniMessagingCenter({ user, onOpenAI, initialAlumni, i
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     <span>Mentorship Request Accepted by {activeRequest.alumniName}! Direct 1-on-1 messaging is active.</span>
                   </div>
-                  <span className="text-[10px] font-bold text-slate-400">Accepted {activeRequest.acceptedAt || 'Recently'}</span>
+                  <span className="text-xs font-bold text-slate-400">Accepted {activeRequest.acceptedAt || 'Recently'}</span>
                 </div>
               )}
 
@@ -387,7 +387,7 @@ export default function AlumniMessagingCenter({ user, onOpenAI, initialAlumni, i
                         >
                           <p>{msg.text}</p>
                         </div>
-                        <div className={`text-[10px] text-slate-400 px-1 ${isStudent ? 'text-right' : 'text-left'}`}>
+                        <div className={`text-xs text-slate-400 px-1 ${isStudent ? 'text-right' : 'text-left'}`}>
                           {msg.timestamp}
                         </div>
                       </div>
@@ -410,7 +410,7 @@ export default function AlumniMessagingCenter({ user, onOpenAI, initialAlumni, i
                       <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-bounce"></span>
                       <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-bounce [animation-delay:0.2s]"></span>
                       <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-bounce [animation-delay:0.4s]"></span>
-                      <span className="text-[10px] ml-1 font-medium text-slate-400">{activeRequest.alumniName} is typing...</span>
+                      <span className="text-xs ml-1 font-medium text-slate-400">{activeRequest.alumniName} is typing...</span>
                     </div>
                   </div>
                 )}

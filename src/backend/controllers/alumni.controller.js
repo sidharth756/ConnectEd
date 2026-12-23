@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { prisma, checkDbConnection } from '../db/client.js';
+import { prisma, checkDbConnection, sanitizeUser } from '../db/client.js';
 import { searchAlumniBySkills } from '../../ai/services/alumniSearchService.js';
 
 // Validation Schemas
@@ -146,7 +146,7 @@ async function getAlumniById(req, res, next) {
       });
     }
 
-    res.status(200).json({ success: true, data: alum, source: 'database' });
+    res.status(200).json({ success: true, data: sanitizeUser(alum), source: 'database' });
   } catch (err) {
     next(err);
   }
@@ -200,7 +200,7 @@ async function createAlumni(req, res, next) {
     res.status(201).json({
       success: true,
       message: 'Alumni profile created successfully',
-      data: alum,
+      data: sanitizeUser(alum),
       source: 'database',
     });
   } catch (err) {
@@ -219,7 +219,7 @@ async function updateAlumni(req, res, next) {
     }
 
     const { id } = req.params;
-    const { name, avatarUrl, company, role, graduationYear, yearsOfExperience, bio, skills, isMentor, mentorBio, maxMentees, linkedinUrl } = req.body;
+    const { name, avatarUrl, university, major, company, role, graduationYear, yearsOfExperience, bio, skills, isMentor, mentorBio, maxMentees, linkedinUrl } = req.body;
 
     let user = await prisma.user.findFirst({
       where: { OR: [{ id }, { alumniProfile: { id } }] },
@@ -248,6 +248,8 @@ async function updateAlumni(req, res, next) {
         alumniProfile: {
           upsert: {
             create: {
+              university: university || '',
+              major: major || '',
               company: company || 'Tech Enterprise',
               role: role || 'Senior Engineer',
               graduationYear: graduationYear ? Number(graduationYear) : 2020,
@@ -260,6 +262,8 @@ async function updateAlumni(req, res, next) {
               linkedinUrl: linkedinUrl || '',
             },
             update: {
+              ...(university !== undefined && { university }),
+              ...(major !== undefined && { major }),
               ...(company !== undefined && { company }),
               ...(role !== undefined && { role }),
               ...(graduationYear !== undefined && { graduationYear: Number(graduationYear) }),
@@ -280,7 +284,7 @@ async function updateAlumni(req, res, next) {
     res.status(200).json({
       success: true,
       message: 'Alumni profile updated in database successfully',
-      data: updatedUser,
+      data: sanitizeUser(updatedUser),
       source: 'database',
     });
   } catch (err) {

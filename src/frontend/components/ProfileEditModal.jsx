@@ -204,7 +204,7 @@ export default function ProfileEditModal({ isOpen, onClose, user, onProfileUpdat
                 alt={name} 
                 className="w-16 h-16 rounded-xl object-cover ring-2 ring-indigo-500 shadow-md"
               />
-              <span className="absolute -bottom-1 -right-1 bg-indigo-600 text-white text-[10px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
+              <span className="absolute -bottom-1 -right-1 bg-indigo-600 text-white text-xs px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
                 {isAlumni ? 'Alumni' : 'Student'}
               </span>
             </div>
@@ -217,7 +217,7 @@ export default function ProfileEditModal({ isOpen, onClose, user, onProfileUpdat
               <p className="text-xs text-slate-300">
                 {isAlumni ? `${role} @ ${company}` : `${major} • Class of ${graduationYear}`}
               </p>
-              <p className="text-[11px] text-indigo-400 font-semibold">
+              <p className="text-xs text-indigo-400 font-semibold">
                 {isAlumni ? 'Verified Mentor & ConnectEd Alumni' : `Target: ${targetRole} @ ${targetCompany}`}
               </p>
             </div>
@@ -241,7 +241,7 @@ export default function ProfileEditModal({ isOpen, onClose, user, onProfileUpdat
               <Sparkles className="w-4 h-4 text-indigo-400" />
               <span>Resume parsed! Technical skills & profile information applied to form.</span>
             </div>
-            <span className="text-[10px] bg-indigo-600 text-white px-2 py-0.5 rounded font-bold">AUTOFILL COMPLETE</span>
+            <span className="text-xs bg-indigo-600 text-white px-2 py-0.5 rounded font-bold">AUTOFILL COMPLETE</span>
           </div>
         )}
 
@@ -319,9 +319,9 @@ export default function ProfileEditModal({ isOpen, onClose, user, onProfileUpdat
                   value={avatarUrl} 
                   onChange={(e) => setAvatarUrl(e.target.value)} 
                   placeholder="https://images.unsplash.com/photo-..." 
-                  className="w-full bg-slate-50 dark:bg-[#0d131f] border border-slate-200 dark:border-[#253349] rounded-lg p-2.5 text-slate-900 dark:text-slate-100 focus-ring font-mono text-[11px]"
+                  className="w-full bg-slate-50 dark:bg-[#0d131f] border border-slate-200 dark:border-[#253349] rounded-lg p-2.5 text-slate-900 dark:text-slate-100 focus-ring font-mono text-xs"
                 />
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Paste any direct image link to update your avatar photo live.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Paste any direct image link to update your avatar photo live.</p>
               </div>
 
               <div>
@@ -505,7 +505,7 @@ export default function ProfileEditModal({ isOpen, onClose, user, onProfileUpdat
 
               {/* Quick Add Presets */}
               <div className="space-y-1.5 pt-2">
-                <span className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Popular Skill Tags</span>
+                <span className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Popular Skill Tags</span>
                 <div className="flex flex-wrap gap-1.5">
                   {suggestedSkillTags.map((tag, idx) => {
                     const isAdded = skills.includes(tag);
@@ -514,7 +514,7 @@ export default function ProfileEditModal({ isOpen, onClose, user, onProfileUpdat
                         type="button"
                         key={idx}
                         onClick={() => isAdded ? handleRemoveSkill(tag) : handleAddSkill(tag)}
-                        className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition ${
+                        className={`px-2.5 py-1 rounded-md text-xs font-medium transition ${
                           isAdded 
                             ? 'bg-slate-200 dark:bg-[#253349] text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-600' 
                             : 'bg-white dark:bg-[#162030] hover:bg-slate-100 dark:hover:bg-[#192436] text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-[#253349]'
@@ -542,7 +542,7 @@ export default function ProfileEditModal({ isOpen, onClose, user, onProfileUpdat
                   value={githubUrl} 
                   onChange={(e) => setGithubUrl(e.target.value)} 
                   placeholder="https://github.com/username"
-                  className="w-full bg-slate-50 dark:bg-[#0d131f] border border-slate-200 dark:border-[#253349] rounded-lg p-2.5 text-slate-900 dark:text-slate-100 focus-ring font-mono text-[11px]"
+                  className="w-full bg-slate-50 dark:bg-[#0d131f] border border-slate-200 dark:border-[#253349] rounded-lg p-2.5 text-slate-900 dark:text-slate-100 focus-ring font-mono text-xs"
                 />
               </div>
 
@@ -556,7 +556,7 @@ export default function ProfileEditModal({ isOpen, onClose, user, onProfileUpdat
                   value={linkedinUrl} 
                   onChange={(e) => setLinkedinUrl(e.target.value)} 
                   placeholder="https://linkedin.com/in/username"
-                  className="w-full bg-slate-50 dark:bg-[#0d131f] border border-slate-200 dark:border-[#253349] rounded-lg p-2.5 text-slate-900 dark:text-slate-100 focus-ring font-mono text-[11px]"
+                  className="w-full bg-slate-50 dark:bg-[#0d131f] border border-slate-200 dark:border-[#253349] rounded-lg p-2.5 text-slate-900 dark:text-slate-100 focus-ring font-mono text-xs"
                 />
               </div>
 
@@ -570,7 +570,7 @@ export default function ProfileEditModal({ isOpen, onClose, user, onProfileUpdat
                   value={portfolioUrl} 
                   onChange={(e) => setPortfolioUrl(e.target.value)} 
                   placeholder="https://yourname.dev"
-                  className="w-full bg-slate-50 dark:bg-[#0d131f] border border-slate-200 dark:border-[#253349] rounded-lg p-2.5 text-slate-900 dark:text-slate-100 focus-ring font-mono text-[11px]"
+                  className="w-full bg-slate-50 dark:bg-[#0d131f] border border-slate-200 dark:border-[#253349] rounded-lg p-2.5 text-slate-900 dark:text-slate-100 focus-ring font-mono text-xs"
                 />
               </div>
 
@@ -580,7 +580,7 @@ export default function ProfileEditModal({ isOpen, onClose, user, onProfileUpdat
                   <div className="flex items-center justify-between">
                     <div>
                       <h4 className="font-bold text-slate-900 dark:text-white text-xs">Available to Mentor Students</h4>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">Enable to show your profile in Student Mentor Matching searches.</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">Enable to show your profile in Student Mentor Matching searches.</p>
                     </div>
                     <input 
                       type="checkbox"

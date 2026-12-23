@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { prisma, checkDbConnection } from '../db/client.js';
+import { prisma, checkDbConnection, sanitizeUser, safeUserSelect } from '../db/client.js';
 
 
 // Validation Schema
@@ -44,7 +44,7 @@ async function getMentors(req, res, next) {
     res.status(200).json({
       success: true,
       count: mentors.length,
-      data: mentors,
+      data: mentors.map(sanitizeUser),
       source: 'database',
     });
   } catch (err) {
@@ -144,8 +144,8 @@ async function getMentorshipRequests(req, res, next) {
     const requests = await prisma.mentorship.findMany({
       where,
       include: {
-        mentor: { include: { user: true } },
-        mentee: { include: { user: true } },
+        mentor: { include: { user: { select: safeUserSelect } } },
+        mentee: { include: { user: { select: safeUserSelect } } },
       },
       orderBy: { createdAt: 'desc' },
     });

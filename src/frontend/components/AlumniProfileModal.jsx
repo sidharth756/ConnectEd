@@ -65,7 +65,7 @@ export default function AlumniProfileModal({
           <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
           
           <div className="relative z-10 flex items-center space-x-2">
-            <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-white/20 text-white backdrop-blur-md border border-white/30 tracking-wide uppercase flex items-center space-x-1">
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/20 text-white backdrop-blur-md border border-white/30 tracking-wide uppercase flex items-center space-x-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               <span>Verified KCE Alumni Mentor</span>
             </span>
@@ -147,26 +147,26 @@ export default function AlumniProfileModal({
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-100 dark:border-[#233147]">
             <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#172235] border border-slate-200/70 dark:border-[#25344d]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Impact Score</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">Impact Score</span>
               <span className="text-base font-extrabold text-amber-500 dark:text-amber-400 flex items-center space-x-1">
                 <span>⚡ {alumni.impactScore || 850}</span>
               </span>
             </div>
             <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#172235] border border-slate-200/70 dark:border-[#25344d]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Mentees Guided</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">Mentees Guided</span>
               <span className="text-base font-extrabold text-slate-900 dark:text-white">
                 {alumni.menteesGuided || 18} Students
               </span>
             </div>
             <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#172235] border border-slate-200/70 dark:border-[#25344d]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Response Time</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">Response Time</span>
               <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400 flex items-center space-x-1">
                 <Clock className="w-3.5 h-3.5" />
                 <span>&lt; 2 Hours</span>
               </span>
             </div>
             <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#172235] border border-slate-200/70 dark:border-[#25344d]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Target Goal Match</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">Target Goal Match</span>
               <span className="text-base font-extrabold text-indigo-600 dark:text-indigo-400">
                 {alumni.matchScore || 92}% Match
               </span>
@@ -267,14 +267,14 @@ export default function AlumniProfileModal({
               <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-indigo-200 dark:before:bg-indigo-900/60">
                 {careerTimeline.map((item, idx) => (
                   <div key={idx} className="relative flex items-start space-x-4">
-                    <div className="absolute -left-6 top-1 w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px] font-bold ring-4 ring-white dark:ring-[#121927]">
+                    <div className="absolute -left-6 top-1 w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs font-bold ring-4 ring-white dark:ring-[#121927]">
                       {idx + 1}
                     </div>
                     <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#172235] border border-slate-200/70 dark:border-[#25344d] w-full space-y-1">
                       <h5 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white flex items-center justify-between">
                         <span>{item}</span>
                         {idx === 0 && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400">
+                          <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400">
                             Present
                           </span>
                         )}
@@ -311,10 +311,10 @@ export default function AlumniProfileModal({
                       </div>
                       <div>
                         <span className="text-xs font-extrabold text-slate-900 dark:text-white block">{sk}</span>
-                        <span className="text-[10px] font-medium text-slate-400">Verified Competency</span>
+                        <span className="text-xs font-medium text-slate-400">Verified Competency</span>
                       </div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
                       {idx % 2 === 0 ? 'Expert' : 'Advanced'}
                     </span>
                   </div>
@@ -332,7 +332,7 @@ export default function AlumniProfileModal({
                     <Zap className="w-4 h-4 text-amber-500 fill-amber-400" />
                     <span>Mentorship Impact Guarantee</span>
                   </div>
-                  <p className="text-[11px] text-amber-700 dark:text-amber-400">
+                  <p className="text-xs text-amber-700 dark:text-amber-400">
                     Connecting awards +50 Impact Points directly to {alumni.name}'s leaderboard score.
                   </p>
                 </div>

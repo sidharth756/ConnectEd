@@ -104,10 +104,15 @@ export default function App() {
     setActiveUser(null);
   };
 
-  const handleAuthSuccess = async (user) => {
+  const handleAuthSuccess = async (user, options = {}) => {
     setIsAuthenticated(true);
     setActiveUser(user);
     setIsAuthModalOpen(false);
+    if (options?.redirectToProfile || options?.needsProfileSetup) {
+      setActiveTab('profile');
+    } else {
+      setActiveTab('dashboard');
+    }
   };
 
   const handleQuickDemo = async () => {
@@ -256,7 +261,7 @@ export default function App() {
                 <button
                   key={nav.id}
                   onClick={() => setActiveTab(nav.id)}
-                  className={`flex flex-col items-center space-y-0.5 px-2 py-1 rounded-lg text-[10px] font-bold transition ${
+                  className={`flex flex-col items-center space-y-0.5 px-2 py-1 rounded-lg text-xs font-bold transition ${
                     isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
